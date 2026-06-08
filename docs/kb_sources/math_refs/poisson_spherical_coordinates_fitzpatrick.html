@@ -1,0 +1,307 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+
+<!--Converted with LaTeX2HTML 2002-2-1 (1.71)
+original version by:  Nikos Drakos, CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippmann, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Poisson's Equation in Spherical Coordinates</TITLE>
+<META NAME="description" CONTENT="Poisson's Equation in Spherical Coordinates">
+<META NAME="keywords" CONTENT="Electromagnetism">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=utf-8">
+<META NAME="Generator" CONTENT="LaTeX2HTML v2002-2-1">
+<META HTTP-EQUIV="Content-Style-Type" CONTENT="text/css">
+
+<LINK REL="STYLESHEET" HREF="Electromagnetism.css">
+
+<LINK REL="next" HREF="node32.html">
+<LINK REL="previous" HREF="node30.html">
+<LINK REL="up" HREF="node26.html">
+<LINK REL="next" HREF="node32.html">
+</HEAD>
+
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html554"
+  HREF="node32.html">
+<IMG WIDTH="37" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="next" SRC="next.png"></A> 
+<A NAME="tex2html552"
+  HREF="node26.html">
+<IMG WIDTH="26" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="up" SRC="up.png"></A> 
+<A NAME="tex2html546"
+  HREF="node30.html">
+<IMG WIDTH="63" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="previous" SRC="prev.png"></A>   
+<BR>
+<B> Next:</B> <A NAME="tex2html555"
+  HREF="node32.html">Multipole Expansion</A>
+<B> Up:</B> <A NAME="tex2html553"
+  HREF="node26.html">Potential Theory</A>
+<B> Previous:</B> <A NAME="tex2html547"
+  HREF="node30.html">Laplace's Equation in Spherical</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+
+<H1><A NAME="SECTION00350000000000000000"></A><A NAME="sps"></A>
+<BR>
+Poisson's Equation in Spherical Coordinates
+</H1>
+Consider the general solution to Poisson's equation,
+<P></P>
+<DIV ALIGN="CENTER"><A NAME="e2.20"></A><!-- MATH
+ \begin{equation}
+\nabla^{\,2}\phi = -\frac{\rho}{\epsilon_0},
+\end{equation}
+ -->
+<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="CENTER"><IMG
+ WIDTH="82" HEIGHT="44" ALIGN="MIDDLE" BORDER="0"
+ SRC="img395.png"
+ ALT="$\displaystyle \nabla^{\,2}\phi = -\frac{\rho}{\epsilon_0},$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(328)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+in spherical coordinates.
+According to Section&nbsp;<A HREF="node16.html#spois">2.3</A>, the general three-dimensional Green's function for Poisson's equation is 
+<P></P>
+<DIV ALIGN="CENTER"><!-- MATH
+ \begin{equation}
+G({\bf r},{\bf r}')= - \frac{1}{4\pi\,|{\bf r}-{\bf r}'|}.
+\end{equation}
+ -->
+<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="CENTER"><IMG
+ WIDTH="150" HEIGHT="51" ALIGN="MIDDLE" BORDER="0"
+ SRC="img367.png"
+ ALT="$\displaystyle G({\bf r},{\bf r}') = - \frac{1}{4\pi\,\vert{\bf r}-{\bf r}'\vert}.$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(329)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+When expressed in terms of spherical coordinates, this becomes
+<P></P>
+<DIV ALIGN="CENTER"><!-- MATH
+ \begin{equation}
+G({\bf r},{\bf r}') = -\frac{1}{4\pi\,(r^{\,2}-2\,r\,r'\,\cos\gamma+r'^{\,2})^{1/2}},
+\end{equation}
+ -->
+<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="CENTER"><IMG
+ WIDTH="272" HEIGHT="51" ALIGN="MIDDLE" BORDER="0"
+ SRC="img744.png"
+ ALT="$\displaystyle G({\bf r},{\bf r}') = -\frac{1}{4\pi\,(r^{\,2}-2\,r\,r'\,\cos\gamma+r'^{\,2})^{1/2}},$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(330)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+where
+<P></P>
+<DIV ALIGN="CENTER"><!-- MATH
+ \begin{equation}
+\cos\gamma =\cos\theta\,\cos\theta'+\sin\theta\,\sin\theta'\,\cos(\varphi-\varphi').
+\end{equation}
+ -->
+<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="CENTER"><IMG
+ WIDTH="293" HEIGHT="32" ALIGN="MIDDLE" BORDER="0"
+ SRC="img621.png"
+ ALT="$\displaystyle \cos\gamma = \cos\theta\,\cos\theta'+\sin\theta\,\sin\theta'\,\cos(\varphi-\varphi').$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(331)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+is the angle subtended between <B><IMG
+ WIDTH="12" HEIGHT="17" ALIGN="BOTTOM" BORDER="0"
+ SRC="img89.png"
+ ALT="$ {\bf r}$"></B>
+ and <B><IMG
+ WIDTH="16" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="img90.png"
+ ALT="$ {\bf r}'$"></B>
+. According to Equation&nbsp;(<A HREF="node28.html#e2.7">298</A>), we can write
+<P></P>
+<DIV ALIGN="CENTER"><!-- MATH
+ \begin{equation}
+G({\bf r},{\bf r}') = -\frac{1}{4\pi\,r}\sum_{l=0,\infty}\left(\frac{r'}{r}\right)^lP_l(\cos\gamma)
+\end{equation}
+ -->
+<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="CENTER"><IMG
+ WIDTH="234" HEIGHT="61" ALIGN="MIDDLE" BORDER="0"
+ SRC="img745.png"
+ ALT="$\displaystyle G({\bf r},{\bf r}') = -\frac{1}{4\pi\,r}\sum_{l=0,\infty}\left(\frac{r'}{r}\right)^lP_l(\cos\gamma)$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(332)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+for <B><IMG
+ WIDTH="41" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="img746.png"
+ ALT="$ r'&lt;r$"></B>
+, and 
+<P></P>
+<DIV ALIGN="CENTER"><!-- MATH
+ \begin{equation}
+G({\bf r},{\bf r}') = -\frac{1}{4\pi\,r'}\sum_{l=0,\infty}\left(\frac{r}{r'}\right)^{l}P_l(\cos\gamma)
+\end{equation}
+ -->
+<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="CENTER"><IMG
+ WIDTH="239" HEIGHT="55" ALIGN="MIDDLE" BORDER="0"
+ SRC="img747.png"
+ ALT="$\displaystyle G({\bf r},{\bf r}') = -\frac{1}{4\pi\,r'}\sum_{l=0,\infty}\left(\frac{r}{r'}\right)^{l}P_l(\cos\gamma)$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(333)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+for <B><IMG
+ WIDTH="41" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="img748.png"
+ ALT="$ r'&gt;r$"></B>
+. Thus, it follows from the spherical harmonic addition theorem, (<A HREF="node29.html#e2.13">322</A>), that
+<P></P>
+<DIV ALIGN="CENTER"><A NAME="e2.26"></A><!-- MATH
+ \begin{equation}
+G({\bf r},{\bf r}') = -\sum_{l=0,\infty}\sum_{m=-l,+l}\frac{1}{2\,l+1}\left(\frac{r_{<}^{\,l}}{r_{>}^{\,l+1}}\right)Y^{\,\ast}_{l,m}(\theta',\varphi')\,Y_{l,m}(\theta,\varphi),
+\end{equation}
+ -->
+<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="CENTER"><IMG
+ WIDTH="376" HEIGHT="57" ALIGN="MIDDLE" BORDER="0"
+ SRC="img749.png"
+ ALT="$\displaystyle G({\bf r},{\bf r}') = -\sum_{l=0,\infty}\sum_{m=-l,+l}\frac{1}{2\...
+...{&gt;}^{\,l+1}}\right)Y^{\,\ast}_{l,m}(\theta',\varphi')\,Y_{l,m}(\theta,\varphi),$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(334)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+where <B><IMG
+ WIDTH="19" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="img750.png"
+ ALT="$ r_&lt;$"></B>
+ represents the lesser of <B><IMG
+ WIDTH="11" HEIGHT="17" ALIGN="BOTTOM" BORDER="0"
+ SRC="img340.png"
+ ALT="$ r$"></B>
+ and <B><IMG
+ WIDTH="16" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="img618.png"
+ ALT="$ r'$"></B>
+, whereas <B><IMG
+ WIDTH="19" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="img751.png"
+ ALT="$ r_&gt;$"></B>
+ represents the greater of <B><IMG
+ WIDTH="11" HEIGHT="17" ALIGN="BOTTOM" BORDER="0"
+ SRC="img340.png"
+ ALT="$ r$"></B>
+ and <B><IMG
+ WIDTH="16" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="img618.png"
+ ALT="$ r'$"></B>
+.
+
+<P>
+According to Section&nbsp;<A HREF="node16.html#spois">2.3</A>, the general solution to Poisson's equation, (<A HREF="#e2.20">329</A>), is
+<P></P>
+<DIV ALIGN="CENTER"><!-- MATH
+ \begin{equation}
+\phi({\bf r})=-\frac{1}{\epsilon_0}\int G({\bf r},{\bf r}')\,\rho({\bf r}')\,dV'.
+\end{equation}
+ -->
+<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="CENTER"><IMG
+ WIDTH="210" HEIGHT="53" ALIGN="MIDDLE" BORDER="0"
+ SRC="img752.png"
+ ALT="$\displaystyle \phi({\bf r})=-\frac{1}{\epsilon_0}\int G({\bf r},{\bf r}')\,\rho({\bf r}')\,dV'.$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(335)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+Thus, Equation (<A HREF="#e2.26">335</A>) yields
+<P></P>
+<DIV ALIGN="CENTER"><A NAME="e2.49"></A><!-- MATH
+ \begin{equation}
+\phi({\bf r}) = \frac{1}{\epsilon_0}\sum_{l=0,\infty}\sum_{m=-l,+l} \frac{1}{2\,l+1}\left[r^{\,l}\,p_{l,m}^{\,\ast}(r)+
+\frac{q_{l,m}^{\,\ast}(r)}{r^{\,l+1}}\right]Y_{l,m}(\theta,\varphi),
+\end{equation}
+ -->
+<TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="CENTER"><IMG
+ WIDTH="379" HEIGHT="58" ALIGN="MIDDLE" BORDER="0"
+ SRC="img753.png"
+ ALT="$\displaystyle \phi({\bf r}) = \frac{1}{\epsilon_0}\sum_{l=0,\infty}\sum_{m=-l,+...
+...,\ast}(r)+ \frac{q_{l,m}^{\,\ast}(r)}{r^{\,l+1}}\right]Y_{l,m}(\theta,\varphi),$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(336)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+where
+<P></P>
+<DIV ALIGN="CENTER"><TABLE CELLPADDING="0" WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="RIGHT"><IMG
+ WIDTH="45" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="img754.png"
+ ALT="$\displaystyle p_{l,m}(r)$"></TD>
+<TD NOWRAP ALIGN="LEFT"><IMG
+ WIDTH="294" HEIGHT="53" ALIGN="MIDDLE" BORDER="0"
+ SRC="img755.png"
+ ALT="$\displaystyle = \int_r^\infty \oint\frac{1}{r'^{\,l+1}}\,\rho(r',\theta,\varphi)\,Y_{l,m}(\theta,\varphi)\,r'^{\,2}\,d{\mit\Omega}\,dr',$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(337)</TD></TR>
+<TR VALIGN="MIDDLE">
+<TD NOWRAP ALIGN="RIGHT"><IMG
+ WIDTH="44" HEIGHT="31" ALIGN="MIDDLE" BORDER="0"
+ SRC="img756.png"
+ ALT="$\displaystyle q_{l,m}(r)$"></TD>
+<TD NOWRAP ALIGN="LEFT"><IMG
+ WIDTH="272" HEIGHT="54" ALIGN="MIDDLE" BORDER="0"
+ SRC="img757.png"
+ ALT="$\displaystyle = \int_0^r \oint r'^{\,l}\,\rho(r',\theta,\varphi)\,Y_{l,m}(\theta,\varphi)\,r'^{\,2}\,d{\mit\Omega}\,dr'.$"></TD>
+<TD NOWRAP WIDTH="10" ALIGN="RIGHT">
+(338)</TD></TR>
+</TABLE></DIV>
+<BR CLEAR="ALL"><P></P>
+
+<P>
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html554"
+  HREF="node32.html">
+<IMG WIDTH="37" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="next" SRC="next.png"></A> 
+<A NAME="tex2html552"
+  HREF="node26.html">
+<IMG WIDTH="26" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="up" SRC="up.png"></A> 
+<A NAME="tex2html546"
+  HREF="node30.html">
+<IMG WIDTH="63" HEIGHT="24" ALIGN="BOTTOM" BORDER="0" ALT="previous" SRC="prev.png"></A>   
+<BR>
+<B> Next:</B> <A NAME="tex2html555"
+  HREF="node32.html">Multipole Expansion</A>
+<B> Up:</B> <A NAME="tex2html553"
+  HREF="node26.html">Potential Theory</A>
+<B> Previous:</B> <A NAME="tex2html547"
+  HREF="node30.html">Laplace's Equation in Spherical</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Richard Fitzpatrick
+2014-06-27
+</ADDRESS>
+</BODY>
+</HTML>

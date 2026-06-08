@@ -1,0 +1,14 @@
+SYSTEM = S07_static_semiconductor_bulk_gauss_001
+GGA = LIBXC
+LIBXC1 = gga_x_pbe
+LIBXC2 = gga_c_pbe
+ENCUT = 520
+EDIFF = 1e-06
+ISPIN = 1
+ISMEAR = 0
+SIGMA = 0.05
+NSW = 0
+IBRION = -1
+ISIF = 2
+NELMIN = 1
+

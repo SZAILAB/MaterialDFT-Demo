@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-page-header-disabled vector-feature-sticky-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 vector-feature-night-mode-enabled skin-theme-clientpref-os vector-toc-available" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Integrating over all orbitals - VASP Wiki</title>
+<script>(function(){var className="client-js vector-feature-language-in-header-enabled vector-feature-language-in-main-page-header-disabled vector-feature-sticky-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 vector-feature-night-mode-enabled skin-theme-clientpref-os vector-toc-available";var cookie=document.cookie.match(/(?:^|; )mediawiki_vwmwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}document.documentElement.className=className;}());RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"34a6d0d64fbb8fc9fab91226","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Integrating_over_all_orbitals","wgTitle":"Integrating over all orbitals","wgCurRevisionId":32816,"wgRevisionId":32816,"wgArticleId":713,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Electronic minimization","Electronic occupancy","Crystal momentum","Theory"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Integrating_over_all_orbitals","wgRelevantArticleId":713,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgRedirectedFrom":"K-point_integration","wgCiteReferencePreviewsActive":true,"wgVisualEditor":{"pageLanguageCode":"en","pageLanguageDir":"ltr","pageVariantFallbacks":"en"},"wgSmjUseCdn":true,"wgSmjDirectMathJax":"full","wgSmjDisplayMath":[["\\[","\\]"],["$$","$$"]],"wgSmjExtraInlineMath":[["\\(","\\)"],["$","$"]],"wgSmjIgnoreHtmlClass":"mathjax_ignore|comment|diff-(context|addedline|deletedline)","wgSmjScale":1,"wgSmjEnableMenu":true,"wgSmjDisplayAlign":"center","wgInternalRedirectTargetUrl":"/wiki/Integrating_over_all_orbitals","wgEditSubmitButtonLabelPublish":false};
+RLSTATE={"site.styles":"ready","user.styles":"ready","user":"ready","user.options":"loading","ext.cite.styles":"ready","skins.vector.search.codex.styles":"ready","skins.vector.styles":"ready","skins.vector.icons":"ready","ext.visualEditor.desktopArticleTarget.noscript":"ready"};RLPAGEMODULES=["ext.SimpleMathJax","mediawiki.action.view.redirect","ext.cite.ux-enhancements","mediawiki.page.media","site","mediawiki.page.ready","mediawiki.toc","skins.vector.js","ext.visualEditor.desktopArticleTarget.init","ext.visualEditor.targetLoader"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+}];});});</script>
+<link rel="stylesheet" href="/wiki/load.php?lang=en&amp;modules=ext.cite.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles&amp;only=styles&amp;skin=vector-2022">
+<script async="" src="/wiki/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=vector-2022"></script>
+<meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="/wiki/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector-2022">
+<meta name="generator" content="MediaWiki 1.43.8">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<link rel="icon" href="/wiki/images/favicon.ico">
+<link rel="search" type="application/opensearchdescription+xml" href="/wiki/rest.php/v1/search" title="VASP Wiki (en)">
+<link rel="EditURI" type="application/rsd+xml" href="https://vasp.at/wiki/api.php?action=rsd">
+<link rel="canonical" href="https://vasp.at/wiki/Integrating_over_all_orbitals">
+<link rel="license" href="http://www.gnu.org/licenses/old-licenses/fdl-1.2.txt">
+<link rel="alternate" type="application/atom+xml" title="VASP Wiki Atom feed" href="/wiki/index.php?title=Special:RecentChanges&amp;feed=atom">
+</head>
+<body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Integrating_over_all_orbitals rootpage-Integrating_over_all_orbitals skin-vector-2022 action-view"><a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header">
+		<div class="vector-header-start">
+			<nav class="vector-main-menu-landmark" aria-label="Site">
+				
+<div id="vector-main-menu-dropdown" class="vector-dropdown vector-main-menu-dropdown vector-button-flush-left vector-button-flush-right"  >
+	<input type="checkbox" id="vector-main-menu-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-main-menu-dropdown" class="vector-dropdown-checkbox "  aria-label="Main menu"  >
+	<label id="vector-main-menu-dropdown-label" for="vector-main-menu-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-menu mw-ui-icon-wikimedia-menu"></span>
+
+<span class="vector-dropdown-label-text">Main menu</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+				<div id="vector-main-menu-unpinned-container" class="vector-unpinned-container">
+		
+<div id="vector-main-menu" class="vector-main-menu vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-main-menu-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="main-menu-pinned"
+	data-pinnable-element-id="vector-main-menu"
+	data-pinned-container-id="vector-main-menu-pinned-container"
+	data-unpinned-container-id="vector-main-menu-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Main menu</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-main-menu.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-main-menu.unpin">hide</button>
+</div>
+
+	
+<div id="p-navigation" class="vector-menu mw-portlet mw-portlet-navigation"  >
+	<div class="vector-menu-heading">
+		Navigation
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-mainpage-description" class="mw-list-item"><a href="/wiki/Main_page" title="Visit the main page [z]" accesskey="z"><span>Main page</span></a></li><li id="n-recentchanges" class="mw-list-item"><a href="/wiki/Special:RecentChanges" title="A list of recent changes in the wiki [r]" accesskey="r"><span>Recent changes</span></a></li><li id="n-randompage" class="mw-list-item"><a href="/wiki/Special:Random" title="Load a random page [x]" accesskey="x"><span>Random page</span></a></li><li id="n-help-mediawiki" class="mw-list-item"><a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Contents"><span>Help about MediaWiki</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+	
+</div>
+
+				</div>
+
+	</div>
+</div>
+
+		</nav>
+			
+<a href="/wiki/Main_page" class="mw-logo">
+	<span class="mw-logo-container skin-invert">
+		<img class="mw-logo-wordmark" alt="VASP Wiki" src="/wiki/images/logo-on-white.png" style="width: 11.1875em; height: 2.5em;">
+	</span>
+</a>
+
+		</div>
+		<div class="vector-header-end">
+			
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-collapses vector-search-box">
+	<a href="/wiki/Special:Search" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search VASP Wiki [f]" accesskey="f"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search"></span>
+
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search">
+			<form action="/wiki/index.php" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input
+							class="cdx-text-input__input"
+							 type="search" name="search" placeholder="Search VASP Wiki" aria-label="Search VASP Wiki" autocapitalize="sentences" title="Search VASP Wiki [f]" accesskey="f" id="searchInput"
+							>
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="title" value="Special:Search">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	
+<div id="p-vector-user-menu-preferences" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-userpage" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+		
+<div id="vector-appearance-dropdown" class="vector-dropdown "  title="Change the appearance of the page&#039;s font size, width, and color" >
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-appearance-dropdown" class="vector-dropdown-checkbox "  aria-label="Appearance"  >
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance"></span>
+
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+			<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+				
+			</div>
+		
+	</div>
+</div>
+
+	</nav>
+	
+<div id="p-vector-user-menu-notifications" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-overflow" class="vector-menu mw-portlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-login-2" class="user-links-collapsible-item mw-list-item user-links-collapsible-item"><a data-mw="interface" href="/wiki/index.php?title=Special:UserLogin&amp;returnto=Integrating+over+all+orbitals" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o" class=""><span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	</div>
+	
+<div id="vector-user-links-dropdown" class="vector-dropdown vector-user-menu vector-button-flush-right vector-user-menu-logged-out user-links-collapsible-item"  title="More options" >
+	<input type="checkbox" id="vector-user-links-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-user-links-dropdown" class="vector-dropdown-checkbox "  aria-label="Personal tools"  >
+	<label id="vector-user-links-dropdown-label" for="vector-user-links-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-ellipsis mw-ui-icon-wikimedia-ellipsis"></span>
+
+<span class="vector-dropdown-label-text">Personal tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+		
+<div id="p-personal" class="vector-menu mw-portlet mw-portlet-personal user-links-collapsible-item"  title="User menu" >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="pt-login" class="user-links-collapsible-item mw-list-item"><a href="/wiki/index.php?title=Special:UserLogin&amp;returnto=Integrating+over+all+orbitals" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o"><span class="vector-icon mw-ui-icon-logIn mw-ui-icon-wikimedia-logIn"></span> <span>Log in</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+	</div>
+</div>
+
+</nav>
+
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"><div id="localNotice" data-nosnippet=""><div class="sitenotice" lang="en" dir="ltr"><p>Requests for technical support from the VASP team should be posted in the <a rel="nofollow" class="external text" href="https://www.vasp.at/forum/">VASP Forum</a>.
+</p></div></div></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" data-event-name="ui.sidebar-toc" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="toc-pinned"
+	data-pinnable-element-id="vector-toc"
+	
+	
+>
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-toc.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-toc.unpin">hide</button>
+</div>
+
+
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+		<li id="toc-mw-content-text"
+			class="vector-toc-list-item vector-toc-level-1">
+			<a href="#" class="vector-toc-link">
+				<div class="vector-toc-text">Beginning</div>
+			</a>
+		</li>
+		<li id="toc-Integrating_over_k_points"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Integrating_over_k_points">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">1</span>
+				<span>Integrating over <b>k</b> points</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Integrating_over_k_points-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Integrating_near_the_Fermi_energy"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Integrating_near_the_Fermi_energy">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">2</span>
+				<span>Integrating near the Fermi energy</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Integrating_near_the_Fermi_energy-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Tetrahedron_method"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Tetrahedron_method">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">3</span>
+				<span>Tetrahedron method</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Tetrahedron_method-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Determining_the_Fermi_energy"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Determining_the_Fermi_energy">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">4</span>
+				<span>Determining the Fermi energy</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Determining_the_Fermi_energy-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Related_tags_and_sections"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Related_tags_and_sections">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">5</span>
+				<span>Related tags and sections</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Related_tags_and_sections-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-References"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#References">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">6</span>
+				<span>References</span>
+			</div>
+		</a>
+		
+		<ul id="toc-References-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+</ul>
+</div>
+
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+						
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left"  >
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-titlebar-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"  >
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+							<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+			</div>
+		
+	</div>
+</div>
+
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">Integrating over all orbitals</span></h1>
+				</header>
+				<div class="vector-page-toolbar">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+								
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-nstab-main" class="selected vector-tab-noicon mw-list-item"><a href="/wiki/Integrating_over_all_orbitals" title="View the content page [c]" accesskey="c"><span>Page</span></a></li><li id="ca-talk" class="new vector-tab-noicon mw-list-item"><a href="/wiki/index.php?title=Talk:Integrating_over_all_orbitals&amp;action=edit&amp;redlink=1" rel="discussion" class="new" title="Discussion about the content page (page does not exist) [t]" accesskey="t"><span>Discussion</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+								
+<div id="vector-variants-dropdown" class="vector-dropdown emptyPortlet"  >
+	<input type="checkbox" id="vector-variants-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-variants-dropdown" class="vector-dropdown-checkbox " aria-label="Change language variant"   >
+	<label id="vector-variants-dropdown-label" for="vector-variants-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">English</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+					
+<div id="p-variants" class="vector-menu mw-portlet mw-portlet-variants emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+								
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-view" class="selected vector-tab-noicon mw-list-item"><a href="/wiki/Integrating_over_all_orbitals"><span>Read</span></a></li><li id="ca-viewsource" class="vector-tab-noicon mw-list-item"><a href="/wiki/index.php?title=Integrating_over_all_orbitals&amp;action=edit" title="This page is protected.&#10;You can view its source [e]" accesskey="e"><span>View source</span></a></li><li id="ca-history" class="vector-tab-noicon mw-list-item"><a href="/wiki/index.php?title=Integrating_over_all_orbitals&amp;action=history" title="Past revisions of this page [h]" accesskey="h"><span>View history</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+							</nav>
+				
+							<nav class="vector-page-tools-landmark" aria-label="Page tools">
+								
+<div id="vector-page-tools-dropdown" class="vector-dropdown vector-page-tools-dropdown"  >
+	<input type="checkbox" id="vector-page-tools-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-tools-dropdown" class="vector-dropdown-checkbox "  aria-label="Tools"  >
+	<label id="vector-page-tools-dropdown-label" for="vector-page-tools-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">Tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+									<div id="vector-page-tools-unpinned-container" class="vector-unpinned-container">
+						
+<div id="vector-page-tools" class="vector-page-tools vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-page-tools-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="page-tools-pinned"
+	data-pinnable-element-id="vector-page-tools"
+	data-pinned-container-id="vector-page-tools-pinned-container"
+	data-unpinned-container-id="vector-page-tools-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Tools</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-page-tools.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-page-tools.unpin">hide</button>
+</div>
+
+	
+<div id="p-cactions" class="vector-menu mw-portlet mw-portlet-cactions emptyPortlet vector-has-collapsible-items"  title="More options" >
+	<div class="vector-menu-heading">
+		Actions
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-more-view" class="selected vector-more-collapsible-item mw-list-item"><a href="/wiki/Integrating_over_all_orbitals"><span>Read</span></a></li><li id="ca-more-viewsource" class="vector-more-collapsible-item mw-list-item"><a href="/wiki/index.php?title=Integrating_over_all_orbitals&amp;action=edit"><span>View source</span></a></li><li id="ca-more-history" class="vector-more-collapsible-item mw-list-item"><a href="/wiki/index.php?title=Integrating_over_all_orbitals&amp;action=history"><span>View history</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-tb" class="vector-menu mw-portlet mw-portlet-tb"  >
+	<div class="vector-menu-heading">
+		General
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="/wiki/Special:WhatLinksHere/Integrating_over_all_orbitals" title="A list of all wiki pages that link here [j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/wiki/Special:RecentChangesLinked/Integrating_over_all_orbitals" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span>Related changes</span></a></li><li id="t-specialpages" class="mw-list-item"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q"><span>Special pages</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span>Printable version</span></a></li><li id="t-permalink" class="mw-list-item"><a href="/wiki/index.php?title=Integrating_over_all_orbitals&amp;oldid=32816" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="/wiki/index.php?title=Integrating_over_all_orbitals&amp;action=info" title="More information about this page"><span>Page information</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+									</div>
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-page-tools-landmark" aria-label="Page tools">
+							<div id="vector-page-tools-pinned-container" class="vector-pinned-container">
+				
+							</div>
+		</nav>
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+				<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="appearance-pinned"
+	data-pinnable-element-id="vector-appearance"
+	data-pinned-container-id="vector-appearance-pinned-container"
+	data-unpinned-container-id="vector-appearance-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Appearance</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-appearance.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-appearance.unpin">hide</button>
+</div>
+
+
+</div>
+
+							</div>
+		</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading" data-mw-ve-target-container>
+					<div class="vector-body-before-content">
+							<div class="mw-indicators">
+		</div>
+
+						<div id="siteSub" class="noprint">From VASP Wiki</div>
+					</div>
+					<div id="contentSub"><div id="mw-content-subtitle"><span class="mw-redirectedfrom">(Redirected from <a href="/wiki/index.php?title=K-point_integration&amp;redirect=no" class="mw-redirect" title="K-point integration">K-point integration</a>)</span></div></div>
+					
+					
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><p>Computing expectation values of observables <i>O</i> over all Kohn-Sham orbitals is an important concept relevant to most <i>ab initio</i> calculations.
+Typically, we can evaluate these expectation values as integral over all orbitals
+</p><p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ 
+  \langle O \rangle = \sum_n \frac{1}{\Omega_{\mathrm{BZ}}} \int_{\Omega_{\mathrm{BZ}}}
+  O_{n\mathbf{k}} \, \Theta(\epsilon_{\mathrm{F}} - \epsilon_{n\mathbf{k}}) \, d^{3}k, 
+ }[/math]</span>
+</p><p>where Ω<sub>BZ</sub> is the volume of the Brillouin zone,
+<i>O</i><sub>n<b>k</b></sub> is the expectation value of the observable with a single Kohn-Sham orbital, 
+and Θ is the <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Heaviside_step_function">Heaviside step function</a> and limits the integral to orbitals with eigenvalues ϵ<sub>n<b>k</b></sub> below the Fermi energy ϵ<sub>F</sub>.
+</p><p>When evaluating the integral above numerically, we need to address two concerns: 
+(i) We need to discretize the <b>k</b>-point integral since we do not know the analytic expression of the observable.
+(ii) A sharp function cutoff like the Heaviside function is numerically unstable so we need robust smearing methods.
+</p>
+<meta property="mw:PageProp/toc" />
+<h2><span class="mw-headline" id="Integrating_over_k_points">Integrating over <b>k</b> points</span></h2>
+<p>Discretizing the <b>k</b>-point integral involves replacing the continuous integral over the Brillouin zone by a <b>k</b>-point mesh.<sup id="cite&#95;ref-baldereschi:prb:1973&#95;1-0" class="reference"><a href="#cite_note-baldereschi:prb:1973-1"><span class="cite-bracket">&#91;</span>1<span class="cite-bracket">&#93;</span></a></sup><sup id="cite&#95;ref-chadi:prb:1973&#95;2-0" class="reference"><a href="#cite_note-chadi:prb:1973-2"><span class="cite-bracket">&#91;</span>2<span class="cite-bracket">&#93;</span></a></sup><sup id="cite&#95;ref-monkhorst:prb:1976&#95;3-0" class="reference"><a href="#cite_note-monkhorst:prb:1976-3"><span class="cite-bracket">&#91;</span>3<span class="cite-bracket">&#93;</span></a></sup>
+</p><p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ 
+ \frac{1}{\Omega_{\mathrm{BZ}}} \int_{\Omega_{\mathrm{BZ}}}  \to  \sum_{\mathbf{k}} w_{\mathbf{k}}.
+ }[/math]</span>
+</p><p>A <b>k</b>-point mesh consists of <b>k</b>-point coordinates and associated weights <i>w</i><sub><b>k</b></sub>.
+In general, any mesh could be chosen but for periodic boundaries the optimal one are equidistant grids.
+In VASP, we select this sampling by a <a href="/wiki/KPOINTS" title="KPOINTS">KPOINTS</a> file or the <a href="/wiki/KSPACING" title="KSPACING">KSPACING</a> tag.
+</p><p>We can improve the integrals further because the crystal exhibits certain symmetries.
+Often we can deduce the value <i>O</i><sub>n<b>k</b></sub> from a different symmetry-equivalent <b>k</b> point.
+VASP automatically analyzes the symmetry of the crystal and reduces the <b>k</b> point mesh to the irreducible Brillouin zone.
+The weights of each irreducible <b>k</b> point measure how many equivalent <b>k</b> points exist in the reducible Brillouin zone.
+</p>
+<h2><span class="mw-headline" id="Integrating_near_the_Fermi_energy">Integrating near the Fermi energy</span></h2>
+<figure typeof="mw:File/Thumb"><a href="/wiki/File:Integrated.png" class="mw-file-description"><img src="/wiki/images/thumb/1/14/Integrated.png/400px-Integrated.png" decoding="async" width="400" height="336" class="mw-file-element" srcset="/wiki/images/thumb/1/14/Integrated.png/600px-Integrated.png 1.5x, /wiki/images/thumb/1/14/Integrated.png/800px-Integrated.png 2x" /></a><figcaption>Occupation of different smearing techniques near the Fermi energy ϵ<sub>F</sub>. The energy is measured in units of the smearing σ (<a href="/wiki/SIGMA" title="SIGMA">SIGMA</a>). The Methfessel-Paxton method (cyan) is closer to the step function than the Gaussian distribution (blue) but also has nonmonotonous features. The smearing Fermi-Dirac distribution (purple) corresponds to a temperature but is much broader at the same value of σ.</figcaption></figure>
+<p>We want to replace the Heaviside step function by a smooth equivalent to make the integral numerically stable.
+Otherwise small changes in the energies would toggle the inclusion of a sample <i>O</i><sub>n<b>k</b></sub> close to the Fermi energy.
+</p><p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ 
+   \sum_{n\mathbf{k}} \Theta(\epsilon_{\mathrm{F}} - \epsilon_{n\mathbf{k}}) \ldots \to \sum_{n\mathbf{k}} f_\sigma(\epsilon_{n\mathbf{k}}) \ldots
+ }[/math]</span>
+</p><p>Here, the occupations <i>f</i><sub>σ</sub>(ϵ<sub>n<b>k</b></sub>) approach 1 for energies far below the Fermi energy ϵ<sub>F</sub> and 0 for energies far above it.
+The parameter σ determines how wide the broadened step function is.
+</p><p>In the figure, we illustrate the different smearing methods implemented in VASP.
+The Fermi-Dirac smearing (<code class="vasp-dark-link-panel" style="padding: 2px"><a href="/wiki/ISMEAR" title="ISMEAR">ISMEAR</a> = -1</code>) uses σ as the temperature in the Fermi-Dirac distribution<sup id="cite&#95;ref-mermin:pra:1965&#95;4-0" class="reference"><a href="#cite_note-mermin:pra:1965-4"><span class="cite-bracket">&#91;</span>4<span class="cite-bracket">&#93;</span></a></sup>
+</p><p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ 
+    f_\sigma(\epsilon) = \Bigl[\exp(\frac{\epsilon-\epsilon_{\mathrm{F}}}{\sigma})+1\Bigr]^{-1}~.
+ }[/math]</span>
+</p><p>One can also use the complementary error function (<code class="vasp-dark-link-panel" style="padding: 2px"><a href="/wiki/ISMEAR" title="ISMEAR">ISMEAR</a> = 0</code>) which results from integrating a Gaussian distribution as the occupation function.<sup id="cite&#95;ref-devita:phd:1992&#95;5-0" class="reference"><a href="#cite_note-devita:phd:1992-5"><span class="cite-bracket">&#91;</span>5<span class="cite-bracket">&#93;</span></a></sup>
+This leads to a narrower edge than the Fermi-Dirac distribution for the same σ and a faster approach to the asymptotic behavior
+</p><p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ 
+    f_\sigma(\epsilon) = \frac{1}{2} \text{erfc}\Bigl[\frac{\epsilon-\epsilon_{\mathrm{F}}}{\sigma}\Bigr]~.
+ }[/math]</span>
+</p><p>Methfessel and Paxton <sup id="cite&#95;ref-methfessel:prb:1989&#95;6-0" class="reference"><a href="#cite_note-methfessel:prb:1989-6"><span class="cite-bracket">&#91;</span>6<span class="cite-bracket">&#93;</span></a></sup> developed higher order approximations to the step function (<code class="vasp-dark-link-panel" style="padding: 2px"><a href="/wiki/ISMEAR" title="ISMEAR">ISMEAR</a> &gt; 0</code>).
+</p><p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ 
+    f_\sigma(\epsilon) = \frac{1}{2} \text{erfc}\Bigl[\frac{\epsilon-\epsilon_{\mathrm{F}}}{\sigma}\Bigr] + \exp\Bigl[-\bigl(\frac{\epsilon-\epsilon_{\mathrm{F}}}{\sigma}\bigr)^2\Bigr] \sum_{i=1}^{n} \frac{(-1)^i}{4^i i! \sqrt\pi} H_{2i-1}\Bigl[\frac{\epsilon-\epsilon_{\mathrm{F}}}{\sigma}\Bigr]~.
+ }[/math]</span>
+</p><p>Here, <i>n</i> is the order of the expansion and <i>H</i><sub>j</sub> is the j-th Hermite polynomial.
+The first order Methfessel-Paxton smearing is shown in the figure.
+This method leads to an even narrower distribution but introduces a nonmonotonous behavior that can lead to problems in semiconductors and insulators.
+</p><p>A consequence of these broadening techniques is that the total energy is no longer variational (or minimal).
+It is necessary to replace the total energy by some generalized free energy
+</p><p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ 
+    F = E - \sum_{n\mathbf{k}} w_{\mathbf{k}} \sigma S[f_\sigma(\epsilon_{n\mathbf{k}})].
+ }[/math]</span>
+</p><p>For the Fermi-Dirac statistics, we might interpret this as the free energy of the electrons at some finite temperature σ = <i>k</i><sub>B</sub><i>T</i>.
+There is no straightforward interpretation of the free energy in the case of Gaussian or Methfessel-Paxton smearing.
+Despite this, it is possible to obtain an accurate extrapolation for σ → 0 from results at finite σ  using the formula
+</p><p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ 
+    E_0 = E(\sigma \to 0) = \frac{1}{2} (F + E)~.
+ }[/math]</span>
+</p><p><i>E</i><sub>0</sub> is a meaningful physical quantity for the ground state energy of the system.
+Importantly, the <a href="/wiki/Category:Forces" title="Category:Forces">calculated forces</a> are the derivatives of the free energy <i>F</i> and not of <i>E</i><sub>0</sub>.
+Nonetheless, the difference of the forces is generally small and acceptable it a suitable σ is used.
+</p><p>When we consider <i>E</i><sub>0</sub> as our target property, the smearing methods serve as a mathematical tool to obtain faster convergence with respect to the number of k-points.
+Generally, the Gaussian broadening requires more careful tuning of the width σ compared to the Methfessel-Paxton method.
+If σ is too large, the energy <i>E</i>(σ → 0) will converge to the wrong value even for an infinite <b>k</b>-point mesh.
+If σ is too small, we require a much denser <b>k</b>-point mesh and a significantly larger computational cost. 
+With the Methfessel-Paxton method the sharper edge usually averts the necessity of tuning σ.
+However, since the occupation function is nonmonotonous, it is <b>not</b> suitable to describe systems with a bandgap.
+</p>
+<h2><span class="mw-headline" id="Tetrahedron_method">Tetrahedron method</span></h2>
+<figure typeof="mw:File/Thumb"><a href="/wiki/File:Tetrahedron.png" class="mw-file-description"><img src="/wiki/images/thumb/2/25/Tetrahedron.png/400px-Tetrahedron.png" decoding="async" width="400" height="330" class="mw-file-element" srcset="/wiki/images/thumb/2/25/Tetrahedron.png/600px-Tetrahedron.png 1.5x, /wiki/images/thumb/2/25/Tetrahedron.png/800px-Tetrahedron.png 2x" /></a><figcaption>Four <b>k</b> points forming a single tetrahedron with ordered eigenvalues ϵ<sub>1</sub>, ϵ<sub>2</sub>, ϵ<sub>3</sub>, and ϵ<sub>4</sub>. The lines show the occupation of the orbitals with changing Fermi energy ϵ<sub>F</sub> where the darkest line corresponds to the lowest and the brightest line to the highest eigenvalue. For the Gaussian smearing (blue) every <b>k</b> point is considered individually leading to half filling when the Fermi energy reaches the eigenvalue. The tetrahedron method (red) does not fill any orbital if the Fermi energy is outside of the bounds of the tetrahedron. </figcaption></figure>
+<p>The tetrahedron method is an alternative approach to address the sharp edge of the Heaviside step function.
+Instead of considering each <b>k</b> point individually, we triangulate the <b>k</b>-point mesh, i.e., we split it into as many tetrahedra as necessary to cover the whole Brillouin zone.
+We use a linear interpolation of the band energies ϵ<sub>n<b>k</b></sub> within each tetrahedron the band energies.
+Blöchl<sup id="cite&#95;ref-bloechl:prb:1994&#95;7-0" class="reference"><a href="#cite_note-bloechl:prb:1994-7"><span class="cite-bracket">&#91;</span>7<span class="cite-bracket">&#93;</span></a></sup> derived correction terms to cancel the linearization errors of the tetrahedron method.
+</p><p>With this interpolation, we can solve integral over the Brillouin zone analytically considering each tetrahedron individually.
+It does not require a choice of a width σ like the broadening methods.
+The figure illustrates the difference between broadening and interpolation method.
+A broadening method like the Gaussian smearing considers every <b>k</b> point individually.
+Therefore, it will start filling the orbital as soon as the Fermi energy reaches the width σ of the broadening.
+In the tetrahedron method, the <b>k</b> points of the tetrahedron only get occupied once the Fermi energy exceeds the lowest eigenvalue.
+Similarly, it is completely filled once the Fermi energy exceeds the maximum value.
+As a consequence, the occupations of the different <b>k</b> points are much closer to each other.
+</p><p>Overall, the tetrahedron method yields very accurate occupations with minimal user input.
+It is very well suited to obtain accurate integral (e.g. total energy) and band onsets (e.g. density of state).
+The main drawback is that the Blöchel's correction of the linearization errors is not variational with respect to the partial occupancies.
+Therefore the calculated forces might be wrong by a few percent.
+If accurate forces are required we recommend a finite temperature method.
+</p>
+<h2><span class="mw-headline" id="Determining_the_Fermi_energy">Determining the Fermi energy</span></h2>
+<p>One important example of integrals over all orbitals is the calculation of the Fermi energy.
+In this case, the observable is identity and the sum of all occupations should be equal to the number of electrons <i>N</i><sub>e</sub>
+</p><p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ 
+    \sum_{n\mathbf{k}} f_\sigma(\epsilon_{n\mathbf{k}}) = N_{\mathrm{e}}~.
+ }[/math]</span>
+</p><p>This leads to a straightforward interval-bisection algorithm to compute the Fermi energy.
+We guess bounds for the Fermi energy and then compute the sum of all occupations in the middle of the interval.
+If this results in a number larger than the number of electrons, we replace the upper bound otherwise we replace the lower one.
+</p><p>Note that this algorithm is not deterministic for systems with a bandgap, where any Fermi energy in the gap would be fine.
+VASP achieves more consistent results for these system by a good initial guess for the Fermi energy (see <a href="/wiki/EFERMI" title="EFERMI">EFERMI</a>).
+This potentially leads to an early exit of the bisection algorithm so that only for metals many iterations of bisection are considered.
+</p>
+<h2><span class="mw-headline" id="Related_tags_and_sections">Related tags and sections</span></h2>
+<p><a href="/wiki/KPOINTS" title="KPOINTS">KPOINTS</a>, 
+<a href="/wiki/ISMEAR" title="ISMEAR">ISMEAR</a>,
+<a href="/wiki/SIGMA" title="SIGMA">SIGMA</a>,
+<a href="/wiki/Smearing_technique" title="Smearing technique">Smearing technique</a>
+</p>
+<h2><span class="mw-headline" id="References">References</span></h2>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite&#95;note-baldereschi:prb:1973-1"><a href="#cite_ref-baldereschi:prb:1973_1-0">↑</a> <span class="reference-text"><a rel="nofollow" class="external text" href="https://doi.org/10.1103/PhysRevB.7.5212">A. Baldereschi, Phys. Rev. B <b>7</b>, 5212 (1973).</a></span>
+</li>
+<li id="cite&#95;note-chadi:prb:1973-2"><a href="#cite_ref-chadi:prb:1973_2-0">↑</a> <span class="reference-text"><a rel="nofollow" class="external text" href="https://doi.org/10.1103/PhysRevB.8.5747">D.J. Chadi and M.L. Cohen, Phys. Rev. B <b>8</b>, 5747 (1973).</a></span>
+</li>
+<li id="cite&#95;note-monkhorst:prb:1976-3"><a href="#cite_ref-monkhorst:prb:1976_3-0">↑</a> <span class="reference-text"><a rel="nofollow" class="external text" href="https://doi.org/10.1103/PhysRevB.13.5188">H.J. Monkhorst and J.D. Pack, Phys. Rev. B <b>13</b>, 5188 (1976).</a></span>
+</li>
+<li id="cite&#95;note-mermin:pra:1965-4"><a href="#cite_ref-mermin:pra:1965_4-0">↑</a> <span class="reference-text"><a rel="nofollow" class="external text" href="https://doi.org/10.1103/PhysRev.137.A1441">N.D. Mermin, Phys. Rev. <b>137</b>, A1441 (1965).</a></span>
+</li>
+<li id="cite&#95;note-devita:phd:1992-5"><a href="#cite_ref-devita:phd:1992_5-0">↑</a> <span class="reference-text">[ A. De Vita, PhD Thesis, Keele University 1992; A. De Vita and M.J. Gillan, preprint (Aug. 1992).]</span>
+</li>
+<li id="cite&#95;note-methfessel:prb:1989-6"><a href="#cite_ref-methfessel:prb:1989_6-0">↑</a> <span class="reference-text"><a rel="nofollow" class="external text" href="https://doi.org/10.1103/PhysRevB.40.3616">M. Methfessel and A.T. Paxton, Phys. Rev. B <b>40</b>, 3616 (1989).</a></span>
+</li>
+<li id="cite&#95;note-bloechl:prb:1994-7"><a href="#cite_ref-bloechl:prb:1994_7-0">↑</a> <span class="reference-text"><a rel="nofollow" class="external text" href="https://doi.org/10.1103/PhysRevB.49.16223">P.E. Blöchl, O. Jepsen, and O.K. Andersen, Phys. Rev. B <b>49</b>, 16223 (1994).</a></span>
+</li>
+</ol></div>
+<hr />
+<!-- 
+NewPP limit report
+Cached time: 20260604082600
+Cache expiry: 86400
+Reduced expiry: false
+Complications: [show‐toc]
+CPU time usage: 0.486 seconds
+Real time usage: 3.381 seconds
+Preprocessor visited node count: 55268/1000000
+Post‐expand include size: 1738/2097152 bytes
+Template argument size: 192106/2097152 bytes
+Highest expansion depth: 6/100
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 5325/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00% 3195.517      1 -total
+ 99.89% 3192.027      7 Template:Cite
+ 25.52%  815.655   3920 Template:Reference
+  0.06%    1.779      8 Template:TAG
+  0.02%    0.601      2 Template:FILE
+-->
+
+<!-- Saved in parser cache with key mediawiki-vw:pcache:idhash:713-0!canonical and timestamp 20260604082600 and revision id 32816. Rendering was triggered because: page-view
+ -->
+</div>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://vasp.at/wiki/index.php?title=Integrating_over_all_orbitals&amp;oldid=32816">https://vasp.at/wiki/index.php?title=Integrating_over_all_orbitals&amp;oldid=32816</a>"</div></div>
+					<div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Categories</a>: <ul><li><a href="/wiki/Category:Electronic_minimization" title="Category:Electronic minimization">Electronic minimization</a></li><li><a href="/wiki/Category:Electronic_occupancy" title="Category:Electronic occupancy">Electronic occupancy</a></li><li><a href="/wiki/Category:Crystal_momentum" title="Category:Crystal momentum">Crystal momentum</a></li><li><a href="/wiki/Category:Theory" title="Category:Theory">Theory</a></li></ul></div></div>
+				</div>
+			</main>
+			
+		</div>
+		<div class="mw-footer-container">
+			
+<footer id="footer" class="mw-footer" >
+	<ul id="footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 24 October 2025, at 07:51.</li>
+	<li id="footer-info-copyright">Content is available under <a class="external" rel="nofollow" href="http://www.gnu.org/licenses/old-licenses/fdl-1.2.txt">GNU Free Documentation License 1.2</a> unless otherwise noted.</li>
+</ul>
+
+	<ul id="footer-places">
+	<li id="footer-places-privacy"><a href="/wiki/VASP_Wiki:Privacy_policy">Privacy policy</a></li>
+	<li id="footer-places-about"><a href="/wiki/VASP_Wiki:About">About VASP Wiki</a></li>
+	<li id="footer-places-disclaimers"><a href="/wiki/VASP_Wiki:General_disclaimer">Disclaimers</a></li>
+</ul>
+
+	<ul id="footer-icons" class="noprint">
+	<li id="footer-copyrightico"><a href="http://www.gnu.org/licenses/old-licenses/fdl-1.2.txt" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><img src="/wiki/resources/assets/licenses/gnu-fdl.png" alt="GNU Free Documentation License 1.2" width="88" height="31" loading="lazy"></a></li>
+	<li id="footer-poweredbyico"><a href="https://www.mediawiki.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><img src="/wiki/resources/assets/poweredby_mediawiki.svg" alt="Powered by MediaWiki" width="88" height="31" loading="lazy"></a></li>
+</ul>
+
+</footer>
+
+		</div>
+	</div> 
+</div> 
+<div class="vector-settings" id="p-dock-bottom">
+	<ul></ul>
+</div><script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":4120,"wgPageParseReport":{"limitreport":{"cputime":"0.486","walltime":"3.381","ppvisitednodes":{"value":55268,"limit":1000000},"postexpandincludesize":{"value":1738,"limit":2097152},"templateargumentsize":{"value":192106,"limit":2097152},"expansiondepth":{"value":6,"limit":100},"expensivefunctioncount":{"value":0,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":5325,"limit":5000000},"timingprofile":["100.00% 3195.517      1 -total"," 99.89% 3192.027      7 Template:Cite"," 25.52%  815.655   3920 Template:Reference","  0.06%    1.779      8 Template:TAG","  0.02%    0.601      2 Template:FILE"]},"cachereport":{"timestamp":"20260604082600","ttl":86400,"transientcontent":false}}});});</script>
+</body>
+</html>

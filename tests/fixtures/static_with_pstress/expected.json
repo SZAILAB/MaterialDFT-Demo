@@ -1,0 +1,7 @@
+{
+  "status": "ok",
+  "converged_electronic": true,
+  "electronic_stop_reason": "ediff_reached",
+  "enthalpy_correction_ev": 0.24966036297843053,
+  "scf_steps": 2
+}

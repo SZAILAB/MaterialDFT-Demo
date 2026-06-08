@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modeling>
+  <parameters>
+    <separator name="electronic">
+      <i name="NELM" type="int">60</i>
+      <i name="EDIFF" type="float">1E-06</i>
+      <i name="ISMEAR" type="int">1</i>
+      <i name="SIGMA" type="float">0.2</i>
+    </separator>
+    <separator name="ionic">
+      <i name="IBRION" type="int">2</i>
+      <i name="NSW" type="int">10</i>
+      <i name="ISIF" type="int">2</i>
+      <i name="EDIFFG" type="float">-0.03</i>
+    </separator>
+    <separator name="general">
+      <i name="ENCUT" type="float">520</i>
+      <i name="ISPIN" type="int">1</i>
+      <i name="GGA" type="string">PE</i>
+    </separator>
+  </parameters>
+
+  <atominfo>
+    <array name="atoms">
+      <set>
+        <rc><c>Cu</c></rc>
+        <rc><c>Cu</c></rc>
+      </set>
+    </array>
+  </atominfo>
+
+  <kpoints>
+    <generation param="Gamma">
+      <v name="divisions">4 4 1</v>
+      <v name="usershift">0 0 0</v>
+    </generation>
+  </kpoints>
+
+  <structure name="initialpos">
+    <crystal>
+      <varray name="basis">
+        <v>7.22 0.0 0.0</v>
+        <v>0.0 7.22 0.0</v>
+        <v>0.0 0.0 25.0</v>
+      </varray>
+    </crystal>
+    <varray name="positions">
+      <v>0.00 0.00 0.40</v>
+      <v>0.25 0.25 0.40</v>
+    </varray>
+  </structure>
+
+  <calculation>
+    <scstep><energy><i name="e_fr_energy">-123.100</i></energy></scstep>
+    <scstep><energy><i name="e_fr_energy">-123.180</i></energy></scstep>
+    <scstep><energy><i name="e_fr_energy">-123.220</i></energy></scstep>
+    <energy>
+      <i name="e_fr_energy">-123.220</i>
+      <i name="e_wo_entrp">-123.180</i>
+      <i name="e_0_energy">-123.190</i>
+    </energy>
+    <varray name="forces">
+      <v>0.050 0.010 -0.040</v>
+      <v>-0.030 0.020 0.050</v>
+    </varray>
+    <varray name="stress">
+      <v>2.0 0.0 0.0</v>
+      <v>0.0 2.1 0.0</v>
+      <v>0.0 0.0 -1.0</v>
+    </varray>
+  </calculation>
+
+  <calculation>
+    <scstep><energy><i name="e_fr_energy">-123.300</i></energy></scstep>
+    <scstep><energy><i name="e_fr_energy">-123.360</i></energy></scstep>
+    <scstep><energy><i name="e_fr_energy">-123.400</i></energy></scstep>
+    <energy>
+      <i name="e_fr_energy">-123.400</i>
+      <i name="e_wo_entrp">-123.360</i>
+      <i name="e_0_energy">-123.370</i>
+    </energy>
+    <varray name="forces">
+      <v>0.025 0.015 -0.020</v>
+      <v>-0.020 0.015 0.020</v>
+    </varray>
+    <varray name="stress">
+      <v>1.4 0.0 0.0</v>
+      <v>0.0 1.5 0.0</v>
+      <v>0.0 0.0 -0.7</v>
+    </varray>
+  </calculation>
+
+  <calculation>
+    <scstep><energy><i name="e_fr_energy">-123.430</i></energy></scstep>
+    <scstep><energy><i name="e_fr_energy">-123.456</i></energy></scstep>
+    <energy>
+      <i name="e_fr_energy">-123.456</i>
+      <i name="e_wo_entrp">-123.410</i>
+      <i name="e_0_energy">-123.420</i>
+    </energy>
+    <varray name="forces">
+      <v>0.010 0.020 -0.010</v>
+      <v>0.005 0.002 0.003</v>
+    </varray>
+    <varray name="stress">
+      <v>1.0 0.0 0.0</v>
+      <v>0.0 1.2 0.0</v>
+      <v>0.0 0.0 -0.5</v>
+    </varray>
+  </calculation>
+
+  <structure name="finalpos">
+    <crystal>
+      <varray name="basis">
+        <v>7.22 0.0 0.0</v>
+        <v>0.0 7.22 0.0</v>
+        <v>0.0 0.0 25.0</v>
+      </varray>
+    </crystal>
+    <varray name="positions">
+      <v>0.00 0.00 0.40</v>
+      <v>0.251 0.249 0.404</v>
+    </varray>
+  </structure>
+</modeling>
