@@ -1,0 +1,10 @@
+SYSTEM = S04_static_metal_bulk_fd_006
+GGA = PE
+ENCUT = 520
+EDIFF = 1e-06
+ISPIN = 1
+ISMEAR = -1
+SIGMA = 0.1
+NSW = 0
+IBRION = -1
+ISIF = 2

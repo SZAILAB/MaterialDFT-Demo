@@ -1,0 +1,14 @@
+{
+  "status": "ok",
+  "converged_electronic": true,
+  "electronic_stop_reason": "ediff_reached",
+  "converged_ionic": true,
+  "ionic_stop_reason": "force_threshold",
+  "scf_steps": 2,
+  "ionic_steps": 3,
+  "energy_per_atom_kind": "sigma0",
+  "energy_per_atom_ev": -61.71,
+  "forces_len": 2,
+  "stress_convention": "vasp_default_positive_compressive",
+  "final_second_atom": [0.251, 0.249, 0.404]
+}

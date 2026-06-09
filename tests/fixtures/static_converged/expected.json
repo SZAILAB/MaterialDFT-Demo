@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "converged_electronic": true,
+  "electronic_stop_reason": "ediff_reached",
+  "scf_steps": 4,
+  "energy_free_ev": -10.123456,
+  "energy_no_entropy_ev": -10.123401,
+  "energy_sigma0_ev": -10.123402,
+  "energy_per_atom_kind": "sigma0",
+  "energy_per_atom_ev": -5.061701,
+  "forces_len": 2,
+  "stress_convention": "vasp_default_positive_compressive"
+}

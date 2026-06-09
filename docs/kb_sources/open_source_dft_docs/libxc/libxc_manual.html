@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Libxc - a library of exchange-correlation functionals for density-functional theory</title>
+    
+      <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="generator" content="Hugo 0.75.1" />
+<title>Libxc :: Libxc - a library of exchange-correlation functionals for density-functional theory</title>
+<link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon" />
+<link href="/css/font-awesome.min.css" rel="stylesheet">
+<link href="/css/nucleus.css" rel="stylesheet">
+<link href="/theme-flex/style.css" rel="stylesheet">
+
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<script src="/js/jquery-2.x.min.js"></script>
+<script type="text/javascript">
+      var baseurl = "\/";
+</script>
+<link rel="stylesheet" href="/css/custom.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.9.0/katex.min.css" integrity="sha256-uXNHy6FK52Pb83SmU45mVAg7YECmr9Lwwu1zOz31j5c=" crossorigin="anonymous" />
+
+
+
+    
+  </head>
+  <body data-url="/">
+    
+      <header>
+  <div class="logo">
+    
+	
+  
+    <a class="baselink" href="/">Libxc - a library of exchange-correlation functionals for density-functional theory</a>
+  
+
+  </div>
+  <div class="burger"><a href="javascript:void(0);" style="font-size:15px;">&#9776;</a></div>
+    <nav class="shortcuts">
+            <li class="" role="">
+                <a href="https://gitlab.com/libxc/libxc"  rel="noopener">
+                  <i class='fa fa-gitlab'></i> <label>Gitlab repo</label>
+                </a>
+            </li>
+            <li class="" role="">
+                <a href="/credits"  rel="noopener">
+                  <i class='fa fa-bullhorn'></i> <label>Credits</label>
+                </a>
+            </li>
+    </nav>
+</header>
+<article>
+  <aside>
+    <ul class="menu">
+          <li data-nav-id="/" class="dd-item">
+          <a href="/">
+            <i class="fa fa-fw fa-home"></i>
+          </a>
+          </li>
+    <li data-nav-id="/changes/" class="dd-item haschildren
+        ">
+      <div>
+      <a href="/changes/"><i class='fa fa-list-alt'>&nbsp;</i> Change Log</a><i class="fa fa-angle-right fa-lg category-icon"></i><i class="fa fa-circle-thin read-icon"></i>
+      </div>
+        <ul>
+      <li data-nav-id="/changes/changelog/" class="dd-item">
+        <div>
+          <a href="/changes/changelog/">
+            
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+        </ul>
+    </li>
+    <li data-nav-id="/download/" class="dd-item haschildren
+        ">
+      <div>
+      <a href="/download/"><i class='fa fa-cloud-download'>&nbsp;</i> Download</a><i class="fa fa-angle-right fa-lg category-icon"></i><i class="fa fa-circle-thin read-icon"></i>
+      </div>
+        <ul>
+      <li data-nav-id="/download/previous/" class="dd-item">
+        <div>
+          <a href="/download/previous/">
+            Previous versions
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+        </ul>
+    </li><label>Documentation</label> 
+    <li data-nav-id="/installation/" class="dd-item
+        ">
+      <div>
+      <a href="/installation/"><i class='fa fa-cogs'>&nbsp;</i> Installation</a><i class="fa fa-circle-thin read-icon"></i>
+      </div>
+    </li>
+    <li data-nav-id="/manual/" class="dd-item haschildren
+        ">
+      <div>
+      <a href="/manual/"><i class='fa fa-book'>&nbsp;</i> Manual</a><i class="fa fa-angle-right fa-lg category-icon"></i><i class="fa fa-circle-thin read-icon"></i>
+      </div>
+        <ul>
+    <li data-nav-id="/manual/previous/" class="dd-item haschildren
+        ">
+      <div>
+      <a href="/manual/previous/">Previous versions</a><i class="fa fa-angle-right fa-lg category-icon"></i><i class="fa fa-circle-thin read-icon"></i>
+      </div>
+        <ul>
+      <li data-nav-id="/manual/previous/libxc-3.0.x/" class="dd-item">
+        <div>
+          <a href="/manual/previous/libxc-3.0.x/">
+            Libxc 3.0.x
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/manual/previous/libxc-4.0.x/" class="dd-item">
+        <div>
+          <a href="/manual/previous/libxc-4.0.x/">
+            Libxc 4.0.x
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/manual/previous/libxc-4.1.x/" class="dd-item">
+        <div>
+          <a href="/manual/previous/libxc-4.1.x/">
+            Libxc 4.1.x
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/manual/previous/libxc-4.2.x/" class="dd-item">
+        <div>
+          <a href="/manual/previous/libxc-4.2.x/">
+            Libxc 4.2.x
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/manual/previous/libxc-4.3.x/" class="dd-item">
+        <div>
+          <a href="/manual/previous/libxc-4.3.x/">
+            Libxc 4.3.x
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/manual/previous/libxc-5.0.x/" class="dd-item">
+        <div>
+          <a href="/manual/previous/libxc-5.0.x/">
+            Libxc 5.0.x
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+        </ul>
+    </li>
+    <li data-nav-id="/manual/upcoming/" class="dd-item
+        ">
+      <div>
+      <a href="/manual/upcoming/">Upcoming versions</a><i class="fa fa-circle-thin read-icon"></i>
+      </div>
+    </li>
+      <li data-nav-id="/manual/libxc-5.1.x/" class="dd-item">
+        <div>
+          <a href="/manual/libxc-5.1.x/">
+            Libxc 5.1.x
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+        </ul>
+    </li>
+    <li data-nav-id="/functionals/" class="dd-item haschildren
+        ">
+      <div>
+      <a href="/functionals/"><i class='fa fa-list-ul'>&nbsp;</i> Functionals</a><i class="fa fa-angle-right fa-lg category-icon"></i><i class="fa fa-circle-thin read-icon"></i>
+      </div>
+        <ul>
+    <li data-nav-id="/functionals/previous/" class="dd-item haschildren
+        ">
+      <div>
+      <a href="/functionals/previous/">Previous versions</a><i class="fa fa-angle-right fa-lg category-icon"></i><i class="fa fa-circle-thin read-icon"></i>
+      </div>
+        <ul>
+      <li data-nav-id="/functionals/previous/libxc-3.0.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-3.0.0/">
+            Libxc 3.0.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.0.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.0.0/">
+            Libxc 4.0.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.0.2/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.0.2/">
+            Libxc 4.0.2
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.0.4/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.0.4/">
+            Libxc 4.0.4
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.0.5/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.0.5/">
+            Libxc 4.0.5
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.1.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.1.0/">
+            Libxc 4.1.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.1.1/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.1.1/">
+            Libxc 4.1.1
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.2.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.2.0/">
+            Libxc 4.2.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.2.1/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.2.1/">
+            Libxc 4.2.1
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.2.2/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.2.2/">
+            Libxc 4.2.2
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.2.3/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.2.3/">
+            Libxc 4.2.3
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.3.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.3.0/">
+            Libxc 4.3.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.3.1/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.3.1/">
+            Libxc 4.3.1
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.3.2/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.3.2/">
+            Libxc 4.3.2
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.3.3/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.3.3/">
+            Libxc 4.3.3
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-4.3.4/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-4.3.4/">
+            Libxc 4.3.4
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.0.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.0.0/">
+            Libxc 5.0.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.1.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.1.0/">
+            Libxc 5.1.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.1.1/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.1.1/">
+            Libxc 5.1.1
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.1.2/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.1.2/">
+            Libxc 5.1.2
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.1.3/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.1.3/">
+            Libxc 5.1.3
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.1.4/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.1.4/">
+            Libxc 5.1.4
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.1.5/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.1.5/">
+            Libxc 5.1.5
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.1.6/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.1.6/">
+            Libxc 5.1.6
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.1.7/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.1.7/">
+            Libxc 5.1.7
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.2.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.2.0/">
+            Libxc 5.2.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.2.2/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.2.2/">
+            Libxc 5.2.2
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-5.2.3/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-5.2.3/">
+            Libxc 5.2.3
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-6.0.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-6.0.0/">
+            Libxc 6.0.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-6.1.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-6.1.0/">
+            Libxc 6.1.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-6.2.0/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-6.2.0/">
+            Libxc 6.2.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-6.2.1/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-6.2.1/">
+            Libxc 6.2.1
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+      <li data-nav-id="/functionals/previous/libxc-6.2.2/" class="dd-item">
+        <div>
+          <a href="/functionals/previous/libxc-6.2.2/">
+            Libxc 6.2.2
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+        </ul>
+    </li>
+      <li data-nav-id="/functionals/libxc-7.0.0/" class="dd-item">
+        <div>
+          <a href="/functionals/libxc-7.0.0/">
+            Libxc 7.0.0
+          </a><i class="fa fa-circle-thin read-icon"></i>
+        </div>
+    </li>
+        </ul>
+    </li>
+
+
+
+
+    </ul>
+    <section>
+    </section>
+  </aside>
+  <section class="page">
+    
+    <div class="nav-select">
+      <center>Navigation : 
+        <select onchange="javascript:location.href = this.value;">
+          
+    <option value="/changes/" >
+   Change Log</option>
+    <option value="/download/" >
+   Download</option>
+    <option value="/installation/" >
+   Installation</option>
+    <option value="/manual/" >
+   Manual</option>
+    <option value="/functionals/" >
+   Functionals</option>
+
+
+
+        </select>
+      </center>
+    </div>
+    
+
+    
+    
+    
+    
+<span id="sidebar-toggle-span">
+<a href="#" id="sidebar-toggle" data-sidebar-toggle=""><i class="fa fa-bars"></i> navigation</a>
+</span>
+ 
+<h1 id="libxc">Libxc</h1>
+<p>Libxc is a library of exchange-correlation and kinetic energy functionals for density-functional theory. The original aim was to provide a portable, well tested and reliable set of these functionals to be used by all the codes of the European Theoretical Spectroscopy Facility (ETSF), but the library has since grown to be used in several other types of codes as well; see below for a partial list.</p>
+<p>Libxc is written in C, but it also comes with Fortran and Python bindings. It is released under the <a href="http://mozilla.org/MPL/2.0/">MPL license (v. 2.0)</a>. Contributions are welcome. Bug reports and patches should be submitted over <a href="https://gitlab.com/libxc/libxc">gitlab</a>.</p>
+<h2 id="citing-libxc">Citing Libxc</h2>
+<p>Following good scientific practice, any publication using functionals from Libxc should cite Libxc. To cite Libxc, the current reference is</p>
+<ul>
+<li><a href="http://dx.doi.org/10.1016/j.softx.2017.11.002">Susi Lehtola, Conrad Steigemann, Micael J. T. Oliveira, and Miguel A. L. Marques, <em>Recent developments in Libxc - A comprehensive library of functionals for density functional theory</em>, Software X <strong>7</strong>, 1 (2018)</a></li>
+</ul>
+<p>Any program interfacing Libxc should analogously</p>
+<ul>
+<li>print out a message when Libxc is used in a calculation</li>
+<li>print out the used version of Libxc, provided by e.g. the <code>xc_version_string()</code> function, and</li>
+<li>print out the literature reference of Libxc, which is provided by the <code>xc_reference()</code> function, in addition to the literature references of the used density functionals which are also provided by Libxc</li>
+</ul>
+<p>Documenting the use of Libxc for the density functional is important, since many functionals have dissimilar implementations in various programs; see</p>
+<ul>
+<li><a href="https://doi.org/10.1063/5.0167763">Susi Lehtola and Miguel. A. L. Marques, <em>Reproducibility of density functional approximations: how new functionals should be reported</em>, J. Chem. Phys. <strong>159</strong>, 114116 (2023)</a></li>
+</ul>
+<p>Libxc switched to automatical code generation with Maple in version 4 in 2017, while previous	versions employed hand-written C implementations. The reference for early (&lt;= 3) versions of Libxc&mdash;which is now obsolete&mdash;is</p>
+<ul>
+<li><a href="https://doi.org/10.1016/j.cpc.2012.05.007">Miguel A. L. Marques, Micael J. T. Oliveira, and Tobias Burnus, <em>Libxc: a library of exchange and correlation functionals for density functional theory</em>, Comput. Phys. Commun. <strong>183</strong>, 2272 (2012)</a></li>
+</ul>
+<h2 id="adding-functionals-to-libxc">Adding functionals to Libxc</h2>
+<p>If you are developing a new functional, we would love to implement it in Libxc for you even before the functional has been published, since many published functionals contain typos, errors and reference data, see <a href="https://doi.org/10.1063/5.0167763">doi:10.1063/5.0167763</a>; please contact the Libxc maintainers (Susi Lehtola and Miguel Marques) via GitLab or email.</p>
+<p>You can also add functionals yourself. The procedure to do this is documented in the README in the <a href="https://gitlab.com/libxc/libxc/">Libxc repository</a>.</p>
+<h1 id="capabilities">Capabilities</h1>
+<p>In Libxc you can find various types of functionals: LDA, GGA, and meta-GGA (mGGA) functionals. LDAs, GGAs, and meta-GGAs depend on local information, in the sense that the value of the density functional part of the energy density at a given point depends only on the values of the density, the gradient of the density, and the kinetic energy density and/or the density laplacian, respectively, at the given point:</p>
+<p>$$
+E^\mathrm{LDA}_\mathrm{xc} = E^\mathrm{LDA}_\mathrm{xc}[n(\vec{r})],
+$$</p>
+<p>$$
+E^\mathrm{GGA}_\mathrm{xc} = E^\mathrm{GGA}_{xc}[n(\vec{r}), \vec{\nabla}n(\vec{r})],
+$$</p>
+<p>$$
+E^\mathrm{mGGA}_\mathrm{xc} = E^\mathrm{mGGA}_\mathrm{xc}[n(\vec{r}), \vec{\nabla}n(\vec{r}), \nabla^2 n(\vec{r}), \tau(\vec{r})].
+$$</p>
+<p>Libxc is designed to evaluate this energy density and its derivatives in a correct fashion. Because several functionals are complicated in form, Libxc is based on the use of computer algebra and automatic code generation to enable the generation of bug-free code. Libxc can calculate both the functional itself, as well as its first through fourth derivatives, satisfying even the stringest requirements for applications.</p>
+<p>Global hybrid (GH) and range-separated hybrid (RSH) functionals are also supported by Libxc:
+$$
+E^\mathrm{GH}_\mathrm{xc} = c_x E^\mathrm{EXX} + E^\mathrm{DFT}_\mathrm{xc}[n(\vec{r}), \dots],
+$$</p>
+<p>$$
+E^\mathrm{RSH}_\mathrm{xc} = c_\mathrm{sr} E^\mathrm{EXX}_\mathrm{sr} + c_\mathrm{lr} E^\mathrm{EXX}_\mathrm{lr} + E^\mathrm{DFT}_\mathrm{xc}[n(\vec{r}), \dots].
+$$</p>
+<p>For these functionals, Libxc only handles the local part (as above); the evaluation of the exact exchange components must be done in the calling program. Libxc, however, does contain all the information necessary to perform the calculations (fraction of exact exchange, range separation parameter(s)).</p>
+<p>The same can be said about dispersion corrections: several functionals are available in Libxc that were parametrized with either semiclassical dispersion corrections à la Grimme, or various van der Waals functionals; neither of these can be evaluated with the local density information provided to Libxc, and must be handled by the calling program. The necessary parameters for VV10-type correlation kernels are, however, provided by Libxc as part of the functional definition.</p>
+<h1 id="support-in-codes">Support in codes</h1>
+<p>At the moment, we are aware of Libxc being used in the following codes (in alphabetical order):</p>
+<ul>
+<li><a href="https://abacus.deepmodeling.com/">ABACUS</a> - an open-source computer code package based on DFT</li>
+<li><a href="http://www.abinit.org/">Abinit</a> - a software suite to calculate the optical, mechanical, vibrational, and other observable properties of materials</li>
+<li><a href="https://gitlab.com/aceteam.kaist/ACE-Molecule/wikis/home">ACE-Molecule</a> - a quantum chemistry package based on a real-space numerical grid</li>
+<li><a href="https://www.scm.com/adf-modeling-suite/">ADF</a> - a density functional theory program for molecules and condensed matter</li>
+<li><a href="https://ape.gitlab.io/ape/">APE</a> - a computer package designed to generate and test norm-conserving pseudopotentials within density functional theory</li>
+<li><a href="http://www.wfu.edu/~natalie/papers/pwpaw/man.html">AtomPAW</a> - a program for generating projector augmented wave functions</li>
+<li><a href="http://nubakery.org/">BAGEL</a> - a parallel electronic-structure program</li>
+<li><a href="http://bigdft.org/">BigDFT</a> - a fast, precise, and flexible density functional theory code for ab-initio atomistic simulation</li>
+<li><a href="http://www.castep.org/">CASTEP</a> - a code for calculating the properties of materials from first principles</li>
+<li><a href="https://github.com/xsligroup/chronusq_public">ChronusQ</a> - a computational chemistry software package focused on explicitly time-dependent and post-SCF methods</li>
+<li><a href="https://conquest.readthedocs.io/">CONQUEST</a> - a local orbital DFT code, capable of massively parallel operation with excellent scaling</li>
+<li><a href="https://github.com/CPMD-code/CPMD">CPMD</a> - a parallelized plane wave / pseudopotential implementation of density functional theory which is particularly designed for ab-initio molecular dynamics</li>
+<li><a href="http://www.cp2k.org/">CP2K</a> - a program to perform atomistic and molecular simulations of solid state, liquid, molecular, and biological systems</li>
+<li><a href="http://www.demon-software.com/">deMon2k</a> - a software package for DFT calculations within the auxiliary density functional theory formalism</li>
+<li><a href="https://sites.google.com/umich.edu/dftfe">DFT-FE</a> - a massively parallel real-space code for first principles based materials modelling using Kohn-Sham density functional theory</li>
+<li><a href="https://docs.dftk.org/">DFTK.jl</a> - a library of Julia routines for playing with plane-wave DFT algorithms</li>
+<li><a href="http://www.dp-code.org/">DP</a> - a linear response time-dependent density functional theory code with a plane wave basis set</li>
+<li><a href="http://elk.sourceforge.net/">Elk</a> - an all-electron full-potential linearised augmented-plane wave code</li>
+<li><a href="https://software.entos.ai/qcore">entos</a> - a software package for Gaussian-basis ab initio molecular dynamics calculations on molecular and condensed-phase chemical reactions and other processes</li>
+<li><a href="https://github.com/susilehtola/erkale">ERKALE</a> - a DFT/HF molecular electronic structure code based on Gaussian-type orbitals</li>
+<li><a href="http://exciting-code.org/">exciting</a> - a full-potential all-electron density-functional-theory package implementing the families of linearized augmented planewave methods</li>
+<li><a href="https://aimsclub.fhi-berlin.mpg.de">FHI-AIMS</a> - an efficient, accurate, all-electron, full-potential electronic structure code package for computational molecular and materials science</li>
+<li><a href="https://www.flapw.de/">FLEUR</a> -  a program package for calculating ground-state as well as excited-state properties of solids based on the FLAPW method</li>
+<li><a href="https://www.msg.chem.iastate.edu/GAMESS">GAMESS (US)</a> - a general ab initio quantum chemistry package</li>
+<li><a href="https://wiki.fysik.dtu.dk/gpaw">GPAW</a> - a density-functional theory Python code based on the projector-augmented wave method</li>
+<li><a href="https://github.com/susilehtola/HelFEM">HelFEM</a> - Finite element methods for electronic structure calculations on small systems</li>
+<li><a href="http://theochem.github.io/horton/">Horton</a> - Python development platform for electronic structure methods</li>
+<li><a href="https://gitlab.com/npneq/inq/">INQ</a> - a modern GPU-accelerated computational framework for (time-dependent) density functional theory</li>
+<li><a href="http://sourceforge.net/p/jdftx/wiki/Home/">JDFTx</a> - plane-wave code designed for joint density functional theory</li>
+<li><a href="http://github.com/m-a-d-n-e-s-s/madness">MADNESS</a> - a multiwave adaptive numerical grid program for electroni</li>
+<li><a href="https://github.com/bruneval/molgw">MOLGW</a> - many-body perturbation theory for atoms, molecules, and clusters</li>
+<li><a href="https://www.molpro.net">Molpro</a> - a comprehensive system of ab initio programs for advanced molecular electronic structure calculations</li>
+<li><a href="http://www.mrcc.hu/">MRCC</a> - a suite of ab initio and density functional quantum chemistry programs for high-accuracy electronic structure calculations</li>
+<li><a href="https://nwchemgit.github.io/">NWChem</a> - an open source, high-performance computational chemistry program</li>
+<li><a href="http://octopus-code.org">Octopus</a> - a program aimed at the ab initio virtual experimentation on a hopefully ever-increasing range of system types</li>
+<li><a href="https://gitlab.com/Molcas/OpenMolcas">OpenMolcas</a> - a quantum chemistry software package specializing in multiconfigurational approaches</li>
+<li><a href="https://orcaforum.kofo.mpg.de/app.php/portal">ORCA</a> - ab initio quantum chemistry program that contains modern electronic structure methods</li>
+<li><a href="http://www.princeton.edu/carter/research/software">PROFESS</a> - orbital-free density functional theory implementation to simulate condensed matter and molecules</li>
+<li><a href="http://www.psicode.org/">Psi4</a> - an open-source suite of ab initio quantum chemistry programs designed for efficient, high-accuracy simulations of molecular properties</li>
+<li><a href="https://github.com/pyscf/pyscf">PySCF</a> - Python-based Simulations of Chemistry Framework</li>
+<li><a href="https://www.synopsys.com/silicon/quantumatk.html">QuantumATK</a> - code including pseudopotential-based density functional theory methods with LCAO and plane-wave basis sets in one framework</li>
+<li><a href="http://www.quantum-espresso.org/">Quantum Espresso</a> - an integrated suite of open source computer codes for electronic-structure calculations and materials modeling at the nanoscale</li>
+<li><a href="https://github.com/RMGDFT/rmgdft">RMG</a> - an open source code for electronic structure calculations and modeling of materials and molecules</li>
+<li><a href="https://github.com/qcserenity/serenity">Serenity</a> - an open-source quantum chemistry code in C++ especially designed for calculations on systems composed of several subsystems</li>
+<li><a href="https://github.com/dftbplus/skprogs">skprogs</a> - basic programs for generating Slater-Koster files for the DFTB-method</li>
+<li><a href="https://sites.google.com/site/siamquantum/home">Siam Quantum 2</a> - quantum chemistry program in C for Hartree-Fock, DFT, and MP2 calculations</li>
+<li><a href="https://siesta-project.org/">SIESTA</a> - a computer program to perform efficient electronic structure calculations and ab initio molecular dynamics simulations of molecules and solids</li>
+<li><a href="https://github.com/electronic-structure/SIRIUS">SIRIUS</a> - a domain specific library for electronic structure calculations</li>
+<li><a href="http://www.turbomole.com/">Turbomole</a> - a program package for electronic structure calculations</li>
+<li><a href="https://www.vasp.at/">Vasp</a> - the Vienna Ab initio Simulation Package: atomic scale materials modelling from first principles</li>
+<li><a href="https://veloxchem.org/">VeloxChem</a> - a Python-based open source quantum chemistry package developed for the calculation of molecular properties and for the simulation of various spectroscopies</li>
+<li><a href="http://www.wien2k.at">WIEN2k</a> - program for electronic structure calculations of solids using density functional theory based on the full-potential (linearized) augmented plane-wave + local orbitals method</li>
+<li><a href="http://www.yambo-code.org/">Yambo</a> - a program that implements many-body perturbation theory methods such as GW and BSE and time-dependent density functional theory</li>
+</ul>
+
+
+
+
+    
+    
+        <div class="chevrons">
+    <div id="navigation">
+</div>
+  </div>
+
+  </section>
+</article>
+
+<footer>
+
+<div class="footline">
+    
+
+    
+
+  
+
+    <div class="github-link">
+      <a href="https://gitlab.com/libxc/website/edit/master/content//_index.md" target="blank"><i class="fa fa-code-fork"></i>
+        Improve this page</a>
+    </div>
+  </div>
+
+
+	<div>
+
+
+  
+    Create a content/_footer.md file to customize the footer content
+  
+
+
+
+	</div>
+</footer>
+
+<script src="/js/clipboard.min.js"></script>
+
+<link href="/css/featherlight.min.css" rel="stylesheet">
+<script src="/js/featherlight.min.js"></script>
+
+
+
+<script src="/theme-flex/script.js"></script>
+
+    
+
+    
+    
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.9.0/katex.min.js" integrity="sha256-34ADEQM6cIZ7chSRA07lN4aD5JM9IQoeIr2VamKDcT0=" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.9.0/contrib/auto-render.min.js" integrity="sha256-HkMrKMLKQk4t1R2ofMAcLz72fWM2sshnx6215U+LgU0=" crossorigin="anonymous"></script>
+<script>
+  renderMathInElement(document.body,
+    {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+      ]
+    }
+  );
+
+  var inlineMathArray = document.querySelectorAll("script[type='math/tex']");
+  for (var i = 0; i < inlineMathArray.length; i++) {
+    var inlineMath = inlineMathArray[i];
+    var tex = inlineMath.innerText || inlineMath.textContent;
+    var replaced = document.createElement("span");
+    replaced.innerHTML = katex.renderToString(tex, {displayMode: false});
+    inlineMath.parentNode.replaceChild(replaced, inlineMath);
+  }
+
+  var displayMathArray = document.querySelectorAll("script[type='math/tex; mode=display']");
+  for (var i = 0; i < displayMathArray.length; i++) {
+    var displayMath = displayMathArray[i];
+    var tex = displayMath.innerHTML;
+    var replaced = document.createElement("span");
+    replaced.innerHTML = katex.renderToString(tex.replace(/%.*/g, ''), {displayMode: true});
+    displayMath.parentNode.replaceChild(replaced, displayMath);
+  }
+</script>
+
+
+  </body>
+</html>

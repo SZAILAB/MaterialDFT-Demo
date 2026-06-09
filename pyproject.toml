@@ -1,0 +1,34 @@
+[build-system]
+requires = [
+  "setuptools>=68",
+  "wheel",
+  "cmake>=3.20",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "materialdft"
+version = "0.1.0"
+description = "MaterialDFT replica API skeleton"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.111",
+  "uvicorn>=0.30",
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "httpx>=0.27",
+  "jsonschema>=4.23",
+  "pyyaml>=6.0",
+  "openapi-spec-validator>=0.7,<0.8",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

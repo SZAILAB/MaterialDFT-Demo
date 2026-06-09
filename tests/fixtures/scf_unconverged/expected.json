@@ -1,0 +1,10 @@
+{
+  "status": "error",
+  "converged_electronic": false,
+  "electronic_stop_reason": "nelm_reached_unconverged",
+  "scf_steps": 5,
+  "error_type": "SCF_NOT_CONVERGED",
+  "error_stage": "SCF",
+  "energy_per_atom_kind": "sigma0",
+  "energy_per_atom_ev": -3.0265
+}

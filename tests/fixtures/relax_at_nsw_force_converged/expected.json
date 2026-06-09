@@ -1,0 +1,7 @@
+{
+  "status": "ok",
+  "converged_ionic": true,
+  "ionic_stop_reason": "force_threshold",
+  "ionic_steps": 3,
+  "scf_steps": 2
+}

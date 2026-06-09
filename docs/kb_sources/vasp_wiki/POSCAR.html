@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-page-header-disabled vector-feature-sticky-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 vector-feature-night-mode-enabled skin-theme-clientpref-os vector-toc-available" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>POSCAR - VASP Wiki</title>
+<script>(function(){var className="client-js vector-feature-language-in-header-enabled vector-feature-language-in-main-page-header-disabled vector-feature-sticky-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 vector-feature-night-mode-enabled skin-theme-clientpref-os vector-toc-available";var cookie=document.cookie.match(/(?:^|; )mediawiki_vwmwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}document.documentElement.className=className;}());RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"2ebbe80d0770a51d3dcfbd23","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"POSCAR","wgTitle":"POSCAR","wgCurRevisionId":32299,"wgRevisionId":32299,"wgArticleId":1387,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Files","Input files","Symmetry"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"POSCAR","wgRelevantArticleId":1387,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgCiteReferencePreviewsActive":true,"wgVisualEditor":{"pageLanguageCode":"en","pageLanguageDir":"ltr","pageVariantFallbacks":"en"},"wgSmjUseCdn":true,"wgSmjDirectMathJax":"full","wgSmjDisplayMath":[["\\[","\\]"],["$$","$$"]],"wgSmjExtraInlineMath":[["\\(","\\)"],["$","$"]],"wgSmjIgnoreHtmlClass":"mathjax_ignore|comment|diff-(context|addedline|deletedline)","wgSmjScale":1,"wgSmjEnableMenu":true,"wgSmjDisplayAlign":"center","wgEditSubmitButtonLabelPublish":false};
+RLSTATE={"site.styles":"ready","user.styles":"ready","user":"ready","user.options":"loading","ext.cite.styles":"ready","skins.vector.search.codex.styles":"ready","skins.vector.styles":"ready","skins.vector.icons":"ready","ext.visualEditor.desktopArticleTarget.noscript":"ready"};RLPAGEMODULES=["ext.SimpleMathJax","ext.cite.ux-enhancements","mediawiki.page.media","ext.preToClip","site","mediawiki.page.ready","mediawiki.toc","skins.vector.js","ext.visualEditor.desktopArticleTarget.init","ext.visualEditor.targetLoader"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+}];});});</script>
+<link rel="stylesheet" href="/wiki/load.php?lang=en&amp;modules=ext.cite.styles%7Cext.visualEditor.desktopArticleTarget.noscript%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles&amp;only=styles&amp;skin=vector-2022">
+<script async="" src="/wiki/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=vector-2022"></script>
+<meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="/wiki/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector-2022">
+<meta name="generator" content="MediaWiki 1.43.8">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<link rel="icon" href="/wiki/images/favicon.ico">
+<link rel="search" type="application/opensearchdescription+xml" href="/wiki/rest.php/v1/search" title="VASP Wiki (en)">
+<link rel="EditURI" type="application/rsd+xml" href="https://vasp.at/wiki/api.php?action=rsd">
+<link rel="license" href="http://www.gnu.org/licenses/old-licenses/fdl-1.2.txt">
+<link rel="alternate" type="application/atom+xml" title="VASP Wiki Atom feed" href="/wiki/index.php?title=Special:RecentChanges&amp;feed=atom">
+</head>
+<body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-POSCAR rootpage-POSCAR skin-vector-2022 action-view"><a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header">
+		<div class="vector-header-start">
+			<nav class="vector-main-menu-landmark" aria-label="Site">
+				
+<div id="vector-main-menu-dropdown" class="vector-dropdown vector-main-menu-dropdown vector-button-flush-left vector-button-flush-right"  >
+	<input type="checkbox" id="vector-main-menu-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-main-menu-dropdown" class="vector-dropdown-checkbox "  aria-label="Main menu"  >
+	<label id="vector-main-menu-dropdown-label" for="vector-main-menu-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-menu mw-ui-icon-wikimedia-menu"></span>
+
+<span class="vector-dropdown-label-text">Main menu</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+				<div id="vector-main-menu-unpinned-container" class="vector-unpinned-container">
+		
+<div id="vector-main-menu" class="vector-main-menu vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-main-menu-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="main-menu-pinned"
+	data-pinnable-element-id="vector-main-menu"
+	data-pinned-container-id="vector-main-menu-pinned-container"
+	data-unpinned-container-id="vector-main-menu-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Main menu</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-main-menu.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-main-menu.unpin">hide</button>
+</div>
+
+	
+<div id="p-navigation" class="vector-menu mw-portlet mw-portlet-navigation"  >
+	<div class="vector-menu-heading">
+		Navigation
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-mainpage-description" class="mw-list-item"><a href="/wiki/Main_page" title="Visit the main page [z]" accesskey="z"><span>Main page</span></a></li><li id="n-recentchanges" class="mw-list-item"><a href="/wiki/Special:RecentChanges" title="A list of recent changes in the wiki [r]" accesskey="r"><span>Recent changes</span></a></li><li id="n-randompage" class="mw-list-item"><a href="/wiki/Special:Random" title="Load a random page [x]" accesskey="x"><span>Random page</span></a></li><li id="n-help-mediawiki" class="mw-list-item"><a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Contents"><span>Help about MediaWiki</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+	
+</div>
+
+				</div>
+
+	</div>
+</div>
+
+		</nav>
+			
+<a href="/wiki/Main_page" class="mw-logo">
+	<span class="mw-logo-container skin-invert">
+		<img class="mw-logo-wordmark" alt="VASP Wiki" src="/wiki/images/logo-on-white.png" style="width: 11.1875em; height: 2.5em;">
+	</span>
+</a>
+
+		</div>
+		<div class="vector-header-end">
+			
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-collapses vector-search-box">
+	<a href="/wiki/Special:Search" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search VASP Wiki [f]" accesskey="f"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search"></span>
+
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search">
+			<form action="/wiki/index.php" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input
+							class="cdx-text-input__input"
+							 type="search" name="search" placeholder="Search VASP Wiki" aria-label="Search VASP Wiki" autocapitalize="sentences" title="Search VASP Wiki [f]" accesskey="f" id="searchInput"
+							>
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="title" value="Special:Search">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	
+<div id="p-vector-user-menu-preferences" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-userpage" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+		
+<div id="vector-appearance-dropdown" class="vector-dropdown "  title="Change the appearance of the page&#039;s font size, width, and color" >
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-appearance-dropdown" class="vector-dropdown-checkbox "  aria-label="Appearance"  >
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance"></span>
+
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+			<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+				
+			</div>
+		
+	</div>
+</div>
+
+	</nav>
+	
+<div id="p-vector-user-menu-notifications" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-overflow" class="vector-menu mw-portlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-login-2" class="user-links-collapsible-item mw-list-item user-links-collapsible-item"><a data-mw="interface" href="/wiki/index.php?title=Special:UserLogin&amp;returnto=POSCAR" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o" class=""><span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	</div>
+	
+<div id="vector-user-links-dropdown" class="vector-dropdown vector-user-menu vector-button-flush-right vector-user-menu-logged-out user-links-collapsible-item"  title="More options" >
+	<input type="checkbox" id="vector-user-links-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-user-links-dropdown" class="vector-dropdown-checkbox "  aria-label="Personal tools"  >
+	<label id="vector-user-links-dropdown-label" for="vector-user-links-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-ellipsis mw-ui-icon-wikimedia-ellipsis"></span>
+
+<span class="vector-dropdown-label-text">Personal tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+		
+<div id="p-personal" class="vector-menu mw-portlet mw-portlet-personal user-links-collapsible-item"  title="User menu" >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="pt-login" class="user-links-collapsible-item mw-list-item"><a href="/wiki/index.php?title=Special:UserLogin&amp;returnto=POSCAR" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o"><span class="vector-icon mw-ui-icon-logIn mw-ui-icon-wikimedia-logIn"></span> <span>Log in</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+	</div>
+</div>
+
+</nav>
+
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"><div id="localNotice" data-nosnippet=""><div class="sitenotice" lang="en" dir="ltr"><p>Requests for technical support from the VASP team should be posted in the <a rel="nofollow" class="external text" href="https://www.vasp.at/forum/">VASP Forum</a>.
+</p></div></div></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" data-event-name="ui.sidebar-toc" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="toc-pinned"
+	data-pinnable-element-id="vector-toc"
+	
+	
+>
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-toc.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-toc.unpin">hide</button>
+</div>
+
+
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+		<li id="toc-mw-content-text"
+			class="vector-toc-list-item vector-toc-level-1">
+			<a href="#" class="vector-toc-link">
+				<div class="vector-toc-text">Beginning</div>
+			</a>
+		</li>
+		<li id="toc-Basic_introduction_(minimal_example)"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Basic_introduction_(minimal_example)">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">1</span>
+				<span>Basic introduction (minimal example)</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Basic_introduction_(minimal_example)-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Full_format_specification"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Full_format_specification">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">2</span>
+				<span>Full format specification</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Full_format_specification-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Precision_and_symmetry"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Precision_and_symmetry">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">3</span>
+				<span>Precision and symmetry</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Precision_and_symmetry-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Precision and symmetry subsection</span>
+			</button>
+		
+		<ul id="toc-Precision_and_symmetry-sublist" class="vector-toc-list">
+			<li id="toc-Examples"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Examples">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1</span>
+					<span>Examples</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Examples-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Related_tags_and_articles"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Related_tags_and_articles">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">4</span>
+				<span>Related tags and articles</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Related_tags_and_articles-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-References"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#References">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">5</span>
+				<span>References</span>
+			</div>
+		</a>
+		
+		<ul id="toc-References-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+</ul>
+</div>
+
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+						
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left"  >
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-titlebar-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"  >
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+							<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+			</div>
+		
+	</div>
+</div>
+
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">POSCAR</span></h1>
+				</header>
+				<div class="vector-page-toolbar">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+								
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-nstab-main" class="selected vector-tab-noicon mw-list-item"><a href="/wiki/POSCAR" title="View the content page [c]" accesskey="c"><span>Page</span></a></li><li id="ca-talk" class="new vector-tab-noicon mw-list-item"><a href="/wiki/index.php?title=Talk:POSCAR&amp;action=edit&amp;redlink=1" rel="discussion" class="new" title="Discussion about the content page (page does not exist) [t]" accesskey="t"><span>Discussion</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+								
+<div id="vector-variants-dropdown" class="vector-dropdown emptyPortlet"  >
+	<input type="checkbox" id="vector-variants-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-variants-dropdown" class="vector-dropdown-checkbox " aria-label="Change language variant"   >
+	<label id="vector-variants-dropdown-label" for="vector-variants-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">English</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+					
+<div id="p-variants" class="vector-menu mw-portlet mw-portlet-variants emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+								
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-view" class="selected vector-tab-noicon mw-list-item"><a href="/wiki/POSCAR"><span>Read</span></a></li><li id="ca-viewsource" class="vector-tab-noicon mw-list-item"><a href="/wiki/index.php?title=POSCAR&amp;action=edit" title="This page is protected.&#10;You can view its source [e]" accesskey="e"><span>View source</span></a></li><li id="ca-history" class="vector-tab-noicon mw-list-item"><a href="/wiki/index.php?title=POSCAR&amp;action=history" title="Past revisions of this page [h]" accesskey="h"><span>View history</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+							</nav>
+				
+							<nav class="vector-page-tools-landmark" aria-label="Page tools">
+								
+<div id="vector-page-tools-dropdown" class="vector-dropdown vector-page-tools-dropdown"  >
+	<input type="checkbox" id="vector-page-tools-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-tools-dropdown" class="vector-dropdown-checkbox "  aria-label="Tools"  >
+	<label id="vector-page-tools-dropdown-label" for="vector-page-tools-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">Tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+									<div id="vector-page-tools-unpinned-container" class="vector-unpinned-container">
+						
+<div id="vector-page-tools" class="vector-page-tools vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-page-tools-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="page-tools-pinned"
+	data-pinnable-element-id="vector-page-tools"
+	data-pinned-container-id="vector-page-tools-pinned-container"
+	data-unpinned-container-id="vector-page-tools-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Tools</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-page-tools.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-page-tools.unpin">hide</button>
+</div>
+
+	
+<div id="p-cactions" class="vector-menu mw-portlet mw-portlet-cactions emptyPortlet vector-has-collapsible-items"  title="More options" >
+	<div class="vector-menu-heading">
+		Actions
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-more-view" class="selected vector-more-collapsible-item mw-list-item"><a href="/wiki/POSCAR"><span>Read</span></a></li><li id="ca-more-viewsource" class="vector-more-collapsible-item mw-list-item"><a href="/wiki/index.php?title=POSCAR&amp;action=edit"><span>View source</span></a></li><li id="ca-more-history" class="vector-more-collapsible-item mw-list-item"><a href="/wiki/index.php?title=POSCAR&amp;action=history"><span>View history</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-tb" class="vector-menu mw-portlet mw-portlet-tb"  >
+	<div class="vector-menu-heading">
+		General
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="/wiki/Special:WhatLinksHere/POSCAR" title="A list of all wiki pages that link here [j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/wiki/Special:RecentChangesLinked/POSCAR" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span>Related changes</span></a></li><li id="t-specialpages" class="mw-list-item"><a href="/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q"><span>Special pages</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span>Printable version</span></a></li><li id="t-permalink" class="mw-list-item"><a href="/wiki/index.php?title=POSCAR&amp;oldid=32299" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="/wiki/index.php?title=POSCAR&amp;action=info" title="More information about this page"><span>Page information</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+									</div>
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-page-tools-landmark" aria-label="Page tools">
+							<div id="vector-page-tools-pinned-container" class="vector-pinned-container">
+				
+							</div>
+		</nav>
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+				<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="appearance-pinned"
+	data-pinnable-element-id="vector-appearance"
+	data-pinned-container-id="vector-appearance-pinned-container"
+	data-unpinned-container-id="vector-appearance-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Appearance</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-appearance.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-appearance.unpin">hide</button>
+</div>
+
+
+</div>
+
+							</div>
+		</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading" data-mw-ve-target-container>
+					<div class="vector-body-before-content">
+							<div class="mw-indicators">
+		</div>
+
+						<div id="siteSub" class="noprint">From VASP Wiki</div>
+					</div>
+					<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+					
+					
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><p>The <a class="mw-selflink selflink">POSCAR</a> file is a mandatory VASP input file. It is a plain text file and contains at least the lattice geometry and the ionic positions. Optionally, also starting velocities for a <a href="/wiki/Category:Molecular_Dynamics" title="Category:Molecular Dynamics">molecular-dynamics</a> simulation can be provided here. This file shares its format with VASP output file <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a>. That may contain an additional section with predictor-corrector coordinates necessary for restarting <a href="/wiki/Category:Molecular_Dynamics" title="Category:Molecular Dynamics">molecular-dynamics</a> runs. 
+</p><p>Creating a <a class="mw-selflink selflink">POSCAR</a> file is often the starting point of VASP-supported research. It can be written manually or obtained from various online materials and crystallographic databases providing a download in the <a class="mw-selflink selflink">POSCAR</a> file format. <a class="mw-selflink selflink">POSCAR</a> files can be visualized using a variety of softwares, including <a rel="nofollow" class="external text" href="https://jp-minerals.org/vesta/en/">VESTA</a>, <a rel="nofollow" class="external text" href="https://jmol.sourceforge.net/">Jmol</a>, <a rel="nofollow" class="external text" href="https://www.ovito.org/">OVITO</a>, and the <a rel="nofollow" class="external text" href="https://wiki.fysik.dtu.dk/ase//gettingstarted/gettingstarted.html">Atomic Simulation Environment</a> (ASE). 
+</p>
+<meta property="mw:PageProp/toc" />
+<h2><span id="Basic_introduction_.28minimal_example.29"></span><span class="mw-headline" id="Basic_introduction_(minimal_example)">Basic introduction (minimal example)</span></h2>
+<p>In its simplest form the <a class="mw-selflink selflink">POSCAR</a> file contains basic information about the lattice, per-species number of ions and their positions. This is sufficient in most situation where a VASP calculation is started from scratch. Have a look at this example for cubic boron nitride:
+</p>
+<pre><span style="color:#424242">Cubic BN</span>
+<span style="color:#35CABF">3.57
+0.0 0.5 0.5
+0.5 0.0 0.5
+0.5 0.5 0.0</span>
+<span style="color:#A82C35">B N
+1 1</span>
+<span style="color:#3E70EA">Direct
+0.00 0.00 0.00 
+0.25 0.25 0.25</span>
+</pre>
+<p>As indicated by the text coloring there are four blocks corresponding to the following file contents:
+</p><p><span style="color:#424242"><u><b>Comment line</b></u></span>
+</p><p>The first line is reserved for a free user comment, e.g. a system description.
+</p><p><span style="color:#35CABF"><b><u>Scaling factor and lattice</u></b></span>
+</p><p>In this block the first line specifies a universal lattice scaling factor <span style="opacity:.5" class="smj-container">[math]\displaystyle{ s }[/math]</span>. The next three lines define the lattice vectors. Each line holds the unscaled Cartesian components of one lattice vector. The actual lattice vectors  <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec a}_1, {\vec a}_2 }[/math]</span> and <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec a}_3 }[/math]</span> (in <span style="opacity:.5" class="smj-container">[math]\displaystyle{ \AA }[/math]</span>) are the product of the given numbers with the lattice scaling factor. Set the universal scaling factor to 1 if you want to enter the lattice vectors directly and avoid any additional scaling.
+</p><p><span style="color:#A82C35"><u><b>Ion species and numbers: </b></u></span>
+</p><p>This section defines how many ions of each species are present. The first line lists the species names, the second specifies the number of ions for each species. The given order should match the order of species appearing in the <a href="/wiki/POTCAR" title="POTCAR">POTCAR</a> file.
+</p>
+<table class="vasp-dark-link-panel" style="border: 0px solid var(--vred); --box-emph-color: var(--vred); padding: 5px; color: var(--vdefault-text-nb); background: var(--vred-bg)">
+<tbody><tr>
+<td><b><span style="color: var(--vred);">Warning:</span></b> If machine-learned force fields are used (<a href="/wiki/ML_LMLFF" title="ML LMLFF">ML_LMLFF</a>=.TRUE.), it is not possible to give the same name to different groups of atoms in the <a class="mw-selflink selflink">POSCAR</a> file.
+</td></tr></tbody></table>
+<p><span style="color:#3E70EA"><u><b>Ion positions: </b></u></span>
+</p><p>Finally, the ion positions <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec R} }[/math]</span> (in <span style="opacity:.5" class="smj-container">[math]\displaystyle{ \AA }[/math]</span>) are listed in this section. The first line selects one of the two possible modes how the coordinates <span style="opacity:.5" class="smj-container">[math]\displaystyle{ x_1, x_2 }[/math]</span> and <span style="opacity:.5" class="smj-container">[math]\displaystyle{ x_3 }[/math]</span> given in the following lines are interpreted:
+</p>
+<ul><li>"Direct" means the positions are provided in direct (fractional) coordinates:<p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec R} = x_1 {\vec a}_1 + x_2 {\vec a}_2 +  x_3 {\vec a}_3, }[/math]</span></p><p>where <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec R} }[/math]</span> is the position vector of an ion.</p></li></ul>
+<ul><li>"Cartesian" specifies that positions are provided in a Cartesian coordinate system. However, the actual ion positions are also multiplied with the universal scaling factor, i.e.<p><span style="opacity:.5" class="smj-container">[math]\displaystyle{  {\vec R} = s \left( \begin{array}{c}x_1 \\ x_2 \\ x_3\end{array} \right). }[/math]</span></p></li></ul>
+<p>The total number of lines with positions must match the total number of ions given in the previous section. The ion species are also derived from there, i.e. in the example above it is implied that the list of positions contains one boron ion, followed by one nitrogen nuclei.
+</p>
+<h2><span class="mw-headline" id="Full_format_specification">Full format specification</span></h2>
+<p>The <a class="mw-selflink selflink">POSCAR</a> file format is constructed from multiple sections arranged in a predefined order. Some sections contain only a single line, others span over many lines, some may even be omitted. The following list defines the section order and their contents:
+</p>
+<figure typeof="mw:File/Thumb"><a href="/wiki/File:Poscar.png" class="mw-file-description"><img src="/wiki/images/thumb/2/28/Poscar.png/500px-Poscar.png" decoding="async" width="500" height="486" class="mw-file-element" srcset="/wiki/images/thumb/2/28/Poscar.png/750px-Poscar.png 1.5x, /wiki/images/thumb/2/28/Poscar.png/1000px-Poscar.png 2x" /></a><figcaption>Layout of <a class="mw-selflink selflink">POSCAR</a> file.</figcaption></figure>
+<ul><li><span style="color:#424242"><b>Comment</b></span> - <i>(1 line), mandatory</i> <div id="poscar1" style="display:inline;"></div>
+<ul><li>The first line is reserved for a free user comment, e.g. a system description. The maximum line length is 40 characters, extra characters are truncated.</li></ul></li>
+<li><span style="color:#35CABF"><b>Scaling factor(s)</b></span> - <i>(1 line), mandatory</i> <div id="poscar2" style="display:inline;"></div>
+<ul><li>This line may contain one or three numbers. If one number is provided it specifies a universal lattice scaling factor <span style="opacity:.5" class="smj-container">[math]\displaystyle{ s }[/math]</span>. It is multiplied with the three vectors in the following section to obtain the lattice vectors of the unit cell. Also, the ion positions are scaled with this factor if the "Cartesian" mode is selected (see section "Ion positions"). If the number is negative, it is interpreted as the desired cell volume. Then, the scaling factor <span style="opacity:.5" class="smj-container">[math]\displaystyle{ s }[/math]</span> is computed automatically to obtain the desired volume. If three numbers are provided in this line they act as individual scaling factors for the x-,y- and z-Cartesian components for the lattice vectors (and "Cartesian" mode ion positions). In this case all three numbers must be positive.</li></ul></li>
+<li><span style="color:#35CABF"><b>Lattice</b></span> - <i>(3 lines), mandatory</i> <div id="poscar3" style="display:inline;"></div>
+<ul><li>This sections contains three lines defining the lattice vectors. Each line holds the unscaled Cartesian components of one lattice vector. The actual lattice vectors <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec a}_1, {\vec a}_2 }[/math]</span> and <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec a}_3 }[/math]</span> (in <span style="opacity:.5" class="smj-container">[math]\displaystyle{ \AA }[/math]</span>) are the product of the given numbers with the lattice scaling factor <code>s</code>. Set the universal scaling factor to 1 if you want to enter the lattice vectors directly and avoid any additional scaling.</li></ul></li>
+<li><span style="color:#A82C35"><b>Species names</b></span> - <i>(1 line), optional</i> <div id="poscar4" style="display:inline;"></div>
+<ul><li>This line lists the species of the present ions. The given order should match the order of species appearing in the <a href="/wiki/POTCAR" title="POTCAR">POTCAR</a> file. This line is optional, if omitted the species names are taken from the <a href="/wiki/POTCAR" title="POTCAR">POTCAR</a> file.</li></ul></li></ul>
+<dl><dd><dl><dd><table class="vasp-dark-link-panel" style="border: 0px solid var(--vred); --box-emph-color: var(--vred); padding: 5px; color: var(--vdefault-text-nb); background: var(--vred-bg)">
+<tbody><tr>
+<td><b><span style="color: var(--vred);">Warning:</span></b>
+<ul><li>In a VASP calculation the <a href="/wiki/POTCAR" title="POTCAR">POTCAR</a> file together with the <code>Ions per species</code> section below defines the species of all ions provided in the <a class="mw-selflink selflink">POSCAR</a> file! This <code>Species names</code> section should be considered only as a helpful comment to identify species when inspecting a <a class="mw-selflink selflink">POSCAR</a> file independently. Switching species names here will not actually change the species of ions in a calculation if the <a href="/wiki/POTCAR" title="POTCAR">POTCAR</a> file stays the same!</li>
+<li>If machine-learned force fields are used (<a href="/wiki/ML_LMLFF" title="ML LMLFF">ML_LMLFF</a>=.TRUE.), it is not possible to give the same name to different groups of atoms in the <a class="mw-selflink selflink">POSCAR</a> file.</li>
+<li>The number of characters a species name can have is only two. If more than two characters are given the code will run but will truncate the name species names after two characters. For example, "Si1" and "Si2" would both be treated as "Si" and "Si". In the case of <a href="/wiki/ML_LMLFF" title="ML LMLFF">ML_LMLFF</a>=.TRUE. the code would be terminated since twice the same name for different species is not allowed.</li></ul>
+</td></tr></tbody></table></dd></dl></dd></dl>
+<ul><li><span style="color:#A82C35"><b>Ions per species</b></span> - <i>(1 line), mandatory</i> <div id="poscar5" style="display:inline;"></div>
+<ul><li>This mandatory line lists how many ions of each species are present. The given order should match the order of species appearing in the <a href="/wiki/POTCAR" title="POTCAR">POTCAR</a> file.</li></ul></li>
+<li><span style="color:#424242"><b>Selective dynamics</b></span> - <i>(1 line), optional</i> <div id="poscar6" style="display:inline;"></div>
+<ul><li>If the line after the "Ions per species" section contains <code>Selective dynamics</code> it enables the "selective dynamics" feature (actually only the first character is relevant and must be <i>S</i> or <i>s</i>). This allows to provide extra flags for each atom signaling whether the respective coordinate(s) of this atom will be allowed to change during the ionic relaxation (or MDs). This setting is useful if only certain shells around a defect or layers near a surface should relax. See also the <a href="/wiki/Structure_optimization" title="Structure optimization">structure optimization</a> tips.</li></ul></li>
+<li><span style="color:#3E70EA"><b>Ion positions</b></span> - <i>(1 line + #atoms), mandatory</i> <div id="poscar7" style="display:inline;"></div>
+<ul><li>Here, the ion positions <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec R} }[/math]</span> (in <span style="opacity:.5" class="smj-container">[math]\displaystyle{ \AA }[/math]</span>) are listed. The first line selects one of the two possible modes how the coordinates <span style="opacity:.5" class="smj-container">[math]\displaystyle{ x_1, x_2 }[/math]</span> and <span style="opacity:.5" class="smj-container">[math]\displaystyle{ x_3 }[/math]</span> given in the following lines are interpreted:
+<ul><li>"Direct" means the positions are provided in direct (fractional) coordinates:<p><span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec R} = x_1 {\vec a}_1 + x_2 {\vec a}_2 +  x_3 {\vec a}_3, }[/math]</span></p><p>where <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec R} }[/math]</span> is the position vector of an ion.</p></li>
+<li>"Cartesian" specifies that positions are provided in a Cartesian coordinate system. However, the actual ion positions are also multiplied with the universal scaling factor, i.e.<p><span style="opacity:.5" class="smj-container">[math]\displaystyle{  {\vec R} = s \left( \begin{array}{c}x_1 \\ x_2 \\ x_3\end{array} \right). }[/math]</span></p></li></ul></li></ul></li></ul>
+<dl><dd><dl><dd>Actually, only the first character on the line is significant and the only key characters recognized are <code>C</code>, <code>c</code>, <code>K</code> or <code>k</code> for switching to the "Cartesian" mode. Everything else will be interpreted as "Direct" mode.</dd></dl></dd></dl>
+<dl><dd><dl><dd>The total number of lines with positions must match the total number of ions given in the "Ions per species" section. The ion species are also derived from there, e.g. if the "Ions per species" section lists <code>5 8</code>, then there must be five ion position lines for the first species, followed by eight ions of the second species. If your are not sure whether you have a correct input please check the <a href="/wiki/OUTCAR" title="OUTCAR">OUTCAR</a> file, which contains both the final Cartesian components of the vector <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec R} }[/math]</span> and the positions in direct (fractional) coordinates.</dd></dl></dd></dl>
+<dl><dd><dl><dd>If the selective dynamics feature is enabled on each coordinate triplet is followed by three additional logical flags, i.e. each is either <code>T</code> or <code>F</code> for true and false, respectively. This determines whether to allow changes of the coordinates or not. If the line selective dynamics is removed from the <a class="mw-selflink selflink">POSCAR</a> file this flag will be ignored (and internally set to <code>T</code>).</dd></dl></dd></dl>
+<dl><dd><dl><dd><table class="vasp-dark-link-panel" style="border: 0px solid var(--vcyan); --box-emph-color: var(--vcyan); padding: 5px; color: var(--vdefault-text-nb); background: var(--vcyan-bg)">
+<tbody><tr>
+<td><b><span style="color: var(--vcyan);">Mind:</span></b> The flags refer to the positions of the ions in direct coordinates, no matter whether the positions are entered in "Cartesian" or "Direct" coordinate modes.
+</td></tr></tbody></table></dd></dl></dd></dl>
+<dl><dd><dl><dd>For example, consider the following ion specification:</dd></dl></dd></dl>
+<pre>...
+<span style="color:#A82C35">Selective dynamics</span>
+Cartesian
+0.00 0.00 0.00 <span style="color:#A82C35">T F T</span>
+1.27 0.98 0.32 <span style="color:#A82C35">F T F</span>
+...
+</pre>
+<dl><dd><dl><dd>Here, the first atom is allowed to move into the direction of the first and third direct lattice vector. The second atom may only move in the second lattice vector direction.</dd></dl></dd></dl>
+<dl><dd><dl><dd>If no initial velocities are provided, the file may end here.</dd></dl></dd></dl>
+<ul><li><span style="color:#89ad01"><b>Lattice velocities</b></span> - <i>(8 lines), optional - from <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a> only<sup>1</sup></i> <div id="poscar8" style="display:inline;"></div>
+<ul><li>Contains the lattice vectors <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec a}_1, {\vec a}_2 }[/math]</span> and <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec a}_3 }[/math]</span> and their velocities. Lattice velocities occur when in molecular dynamics simulations, lattice vectors are treated as dynamic variables, i.e., are allowed to change over time (<a href="/wiki/IBRION" title="IBRION">IBRION</a>=0 together with <a href="/wiki/ISIF" title="ISIF">ISIF</a>=3), e.g., <a href="/wiki/Nos%C3%A9-Hoover_thermostat" title="Nosé-Hoover thermostat">Nosé-Hoover thermostat</a>. When written to the <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a> file the section starts with a line containing the string <code>Lattice velocities and vectors</code>. While reading in the <a class="mw-selflink selflink">POSCAR</a> file upon restarting only the first character of the line is checked for <code>L</code> or <code>l</code>. The following line specifies the initialization state of the lattice velocities (usually just the integer 1). The next three lines contain the velocities corresponding to the three lattice vectors divided by the time step given via the <a href="/wiki/POTIM" title="POTIM">POTIM</a> tag. The remaining three lines repeat the actual lattice vectors <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec a}_1, {\vec a}_2 }[/math]</span> and <span style="opacity:.5" class="smj-container">[math]\displaystyle{ {\vec a}_3 }[/math]</span> where multiplication with the scaling factor <span style="opacity:.5" class="smj-container">[math]\displaystyle{ s }[/math]</span> has already been taken into account.</li></ul></li>
+<li><span style="color:#8342A4"><b>Ion velocities</b></span> - <i>(1 line + #atoms), optional</i> <div id="poscar9" style="display:inline;"></div>
+<ul><li>Here initial velocities for all ions can be provided. The input format is similar to the section "Ion positions" above. The first line determines the input mode which is either "Direct" or "Cartesian". In contrast to the reading of ion positions, there is no multiplication with the scaling factor <span style="opacity:.5" class="smj-container">[math]\displaystyle{ s }[/math]</span> applied in the "Cartesian" mode. Another minor difference is the interpretation of the contents of the first line in this section. In addition to <code>C</code>, <code>c</code>, <code>K</code> or <code>k</code> as the first character also an empty line switches on the "Cartesian" mode. Everything else enables the "Direct" mode instead. The velocity section written out to the <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a> file always starts with an empty line and velocities are given in "Cartesian" mode. The following lines contain the velocity vectors of each ion defined in the "Ion positions" section. Velocities must be provided in units "direct lattice vector/timestep" or <span style="opacity:.5" class="smj-container">[math]\displaystyle{ \AA }[/math]</span>/fs for "Direct" or "Cartesian" mode, respectively.</li></ul></li></ul>
+<dl><dd><dl><dd><table class="vasp-dark-link-panel" style="border: 0px solid var(--vblue); --box-emph-color: var(--vblue); padding: 5px; color: var(--vdefault-text-nb); background: var(--vblue-bg)">
+<tbody><tr>
+<td><b><span style="color: var(--vblue);">Tip:</span></b> Entering velocities by hand is rarely done because a simple alternative to set initial velocities is provided via the <a href="/wiki/TEBEG" title="TEBEG">TEBEG</a> tag.
+</td></tr></tbody></table></dd></dl></dd></dl>
+<dl><dd><dl><dd><table class="vasp-dark-link-panel" style="border: 0px solid var(--vcyan); --box-emph-color: var(--vcyan); padding: 5px; color: var(--vdefault-text-nb); background: var(--vcyan-bg)">
+<tbody><tr>
+<td><b><span style="color: var(--vcyan);">Mind:</span></b> Different rules for the input in this section apply for special VASP features:
+<ul><li><a href="/wiki/IBRION" title="IBRION">IBRION</a>=0 For molecular dynamics velocities are initialized randomly following the Maxwell-Boltzmann distribution, adjusted to the initial temperature set by <a href="/wiki/TEBEG" title="TEBEG">TEBEG</a> in the <a href="/wiki/INCAR" title="INCAR">INCAR</a> file. Alternatively, starting velocities can be provided either manually or from a previous VASP run.</li>
+<li><a href="/wiki/IBRION" title="IBRION">IBRION</a>=0 and <a href="/wiki/SMASS" title="SMASS">SMASS</a>=-2: In this case the velocities are kept constant during the MD allowing to calculate the energy for a set of different linear dependent positions (for instance frozen phonons and dimers with varying bond-length). The actual steps taken are <a href="/wiki/POTIM" title="POTIM">POTIM</a> times read velocities. Hence, to avoid ambiguities, set <a href="/wiki/POTIM" title="POTIM">POTIM</a> to 1. Then, the velocities will are simply interpreted as vectors, along which the ions are moved. Therefore, for the "Direct" and "Cartesian" modes they are given in units of direct coordinates and <span style="opacity:.5" class="smj-container">[math]\displaystyle{ \AA }[/math]</span>, respectively (again, no multiplication with the scaling factor).</li>
+<li><a href="/wiki/IBRION" title="IBRION">IBRION</a>=44: The vectors in this section are interpreted as directions of the unstable mode in the context of the <a href="/wiki/Improved_Dimer_Method" class="mw-redirect" title="Improved Dimer Method">Improved Dimer Method</a>.</li></ul>
+</td></tr></tbody></table></dd></dl></dd></dl>
+<ul><li><span style="color:#424242"><b>MD extra</b></span> - <i>(variable line number), optional - from <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a> only<sup>1</sup></i> <div id="poscar10" style="display:inline;"></div>
+<ul><li>The predictor-corrector coordinates are only provided to continue a molecular dynamics run from a <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a> file of a previous run, they cannot be entered by hand. There is first a blank line after the ion velocities, the second line is the initialization state of the predictor-corrector coordinates, and the third line is the time step in MD <a href="/wiki/POTIM" title="POTIM">POTIM</a>. The fourth line is the <a href="/wiki/Nos%C3%A9-Hoover_thermostat" title="Nosé-Hoover thermostat">Nosé-Hoover thermostat</a> for the (<i>n</i>)th and (<i>n+1</i>)th iteration (<span style="opacity:.5" class="smj-container">[math]\displaystyle{ s_{n+1}, \dot{s}_{n+1}, \dot{s}_{n}, s_n }[/math]</span>). Finally, the predictor-corrector coordinates are printed.</li></ul></li></ul>
+<p><sup>1</sup> "from <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a> only": This section is usually not entered manually by the user. It appears in the <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a> file output at the end of VASP runs which involve ionic steps and is intended for restarting a previous calculation.
+</p>
+<h2><span class="mw-headline" id="Precision_and_symmetry">Precision and symmetry</span></h2>
+<p>VASP determines the symmetry of the system from the <a class="mw-selflink selflink">POSCAR</a> file.
+It is a common mistake to enter the positions with insufficient precision
+(too few digits). To make the best use of the symmetry routines in VASP, it is strongly
+recommended to specify the positions (and lattice parameters)  in the <a class="mw-selflink selflink">POSCAR</a> file with at least 7 significant digits (but preferably more).
+Internal tests for symmetry operations are done against a user-supplied
+value for the precision, specified by <a href="/wiki/SYMPREC" title="SYMPREC">SYMPREC</a> (defaults to 10<sup>-5</sup>).
+Hence,  5 significant digits are absolutely borderline and can cause
+serious issues in the automatic symmetry determination, for instance, finding some
+but not all generators for the symmetry group. Also, "noise" in the positions
+might grow during relaxations, so that sometimes, upon reading the <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a> file,
+some symmetry operations are not found. All these issues are best avoided by
+making the initial <a class="mw-selflink selflink">POSCAR</a> file as accurate as possible.
+</p><p>If you have a <a class="mw-selflink selflink">POSCAR</a> file with the positions written with low precision and would like to reconstruct with higher precision, we recommend using a symmetry package, such as spglib<sup id="cite&#95;ref-spglib&#95;1-0" class="reference"><a href="#cite_note-spglib-1"><span class="cite-bracket">&#91;</span>1<span class="cite-bracket">&#93;</span></a></sup>, to find the symmetries given a certain precision, symmetrizing the lattice vectors and positions and writing the <a class="mw-selflink selflink">POSCAR</a> file with a higher number of significant digits.
+This can be done using pymatgen<sup id="cite&#95;ref-pymatgen&#95;2-0" class="reference"><a href="#cite_note-pymatgen-2"><span class="cite-bracket">&#91;</span>2<span class="cite-bracket">&#93;</span></a></sup> (which interfaces with spglib<sup id="cite&#95;ref-spglib&#95;1-1" class="reference"><a href="#cite_note-spglib-1"><span class="cite-bracket">&#91;</span>1<span class="cite-bracket">&#93;</span></a></sup>) to symmetrize the structure and write it to a <a class="mw-selflink selflink">POSCAR</a> file, see <a rel="nofollow" class="external text" href="https://gist.github.com/henriquemiranda/e4a1b616693aac339ef011af6484f890">example on github</a>.
+</p>
+<h3><span class="mw-headline" id="Examples">Examples</span></h3>
+<pre>Cubic BN
+3.57
+0.00000000 0.50000000 0.50000000
+0.50000000 0.00000000 0.50000000
+0.50000000 0.50000000 0.00000000
+B N
+1 1
+Selective dynamics
+Cartesian
+0.00000000 0.00000000 0.00000000 T T F
+0.25000000 0.25000000 0.25000000 F F F
+Cartesian
+0.01000000 0.01000000 0.01000000
+0.00000000 0.00000000 0.00000000
+optionally predictor-corrector coordinates 
+   given on file CONTCAR of MD-run
+  ....
+  ....
+</pre>
+<pre>fcc Si
+3.9
+ 0.50000000 0.50000000 0.00000000
+ 0.00000000 0.50000000 0.50000000
+ 0.50000000 0.00000000 0.50000000
+  1
+cartesian
+0.00000000 0.00000000 0.00000000
+</pre>
+<pre>MgO Fm-3m (No. 225)
+1.0
+ 2.606553 0.000000 1.504894
+ 0.868851 2.457482 1.504894
+ 0.000000 0.000000 3.009789
+ Mg O
+ 1 1
+direct
+ 0.000000 0.000000 0.000000 Mg
+ 0.500000 0.500000 0.500000 O
+</pre>
+<h2><span class="mw-headline" id="Related_tags_and_articles">Related tags and articles</span></h2>
+<p><a href="/wiki/Structure_optimization" title="Structure optimization">structure optimization</a>, <a href="/wiki/SYMPREC" title="SYMPREC">SYMPREC</a>, <a href="/wiki/IBRION" title="IBRION">IBRION</a>, <a href="/wiki/CONTCAR" title="CONTCAR">CONTCAR</a>, <a href="/wiki/POTCAR" title="POTCAR">POTCAR</a>
+</p>
+<h2><span class="mw-headline" id="References">References</span></h2>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite&#95;note-spglib-1">↑ <sup><a href="#cite_ref-spglib_1-0">a</a></sup> <sup><a href="#cite_ref-spglib_1-1">b</a></sup> <span class="reference-text"><a rel="nofollow" class="external text" href="https://spglib.github.io/spglib/">https://spglib.github.io/spglib/ (2022).</a></span>
+</li>
+<li id="cite&#95;note-pymatgen-2"><a href="#cite_ref-pymatgen_2-0">↑</a> <span class="reference-text"><a rel="nofollow" class="external text" href="https://pymatgen.org/">https://pymatgen.org/ (2022).</a></span>
+</li>
+</ol></div>
+<hr />
+<!-- 
+NewPP limit report
+Cached time: 20260530015909
+Cache expiry: 86400
+Reduced expiry: false
+Complications: [show‐toc]
+CPU time usage: 0.247 seconds
+Real time usage: 1.477 seconds
+Preprocessor visited node count: 24525/1000000
+Post‐expand include size: 9102/2097152 bytes
+Template argument size: 51379/2097152 bytes
+Highest expansion depth: 8/100
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 4410/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00% 1400.576      1 -total
+ 98.74% 1382.872      3 Template:Cite
+ 27.63%  387.023   1680 Template:Reference
+  0.77%   10.802     23 Template:TAG
+  0.28%    3.959      5 Template:NB
+  0.10%    1.436     33 Template:FILE
+  0.03%    0.460      7 Template:VASP
+-->
+
+<!-- Saved in parser cache with key mediawiki-vw:pcache:idhash:1387-0!canonical and timestamp 20260530015909 and revision id 32299. Rendering was triggered because: page-view
+ -->
+</div>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://vasp.at/wiki/index.php?title=POSCAR&amp;oldid=32299">https://vasp.at/wiki/index.php?title=POSCAR&amp;oldid=32299</a>"</div></div>
+					<div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/wiki/Special:Categories" title="Special:Categories">Categories</a>: <ul><li><a href="/wiki/Category:Files" title="Category:Files">Files</a></li><li><a href="/wiki/Category:Input_files" title="Category:Input files">Input files</a></li><li><a href="/wiki/Category:Symmetry" title="Category:Symmetry">Symmetry</a></li></ul></div></div>
+				</div>
+			</main>
+			
+		</div>
+		<div class="mw-footer-container">
+			
+<footer id="footer" class="mw-footer" >
+	<ul id="footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 17 October 2025, at 21:11.</li>
+	<li id="footer-info-copyright">Content is available under <a class="external" rel="nofollow" href="http://www.gnu.org/licenses/old-licenses/fdl-1.2.txt">GNU Free Documentation License 1.2</a> unless otherwise noted.</li>
+</ul>
+
+	<ul id="footer-places">
+	<li id="footer-places-privacy"><a href="/wiki/VASP_Wiki:Privacy_policy">Privacy policy</a></li>
+	<li id="footer-places-about"><a href="/wiki/VASP_Wiki:About">About VASP Wiki</a></li>
+	<li id="footer-places-disclaimers"><a href="/wiki/VASP_Wiki:General_disclaimer">Disclaimers</a></li>
+</ul>
+
+	<ul id="footer-icons" class="noprint">
+	<li id="footer-copyrightico"><a href="http://www.gnu.org/licenses/old-licenses/fdl-1.2.txt" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><img src="/wiki/resources/assets/licenses/gnu-fdl.png" alt="GNU Free Documentation License 1.2" width="88" height="31" loading="lazy"></a></li>
+	<li id="footer-poweredbyico"><a href="https://www.mediawiki.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><img src="/wiki/resources/assets/poweredby_mediawiki.svg" alt="Powered by MediaWiki" width="88" height="31" loading="lazy"></a></li>
+</ul>
+
+</footer>
+
+		</div>
+	</div> 
+</div> 
+<div class="vector-settings" id="p-dock-bottom">
+	<ul></ul>
+</div><script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":2167,"wgPageParseReport":{"limitreport":{"cputime":"0.247","walltime":"1.477","ppvisitednodes":{"value":24525,"limit":1000000},"postexpandincludesize":{"value":9102,"limit":2097152},"templateargumentsize":{"value":51379,"limit":2097152},"expansiondepth":{"value":8,"limit":100},"expensivefunctioncount":{"value":0,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":4410,"limit":5000000},"timingprofile":["100.00% 1400.576      1 -total"," 98.74% 1382.872      3 Template:Cite"," 27.63%  387.023   1680 Template:Reference","  0.77%   10.802     23 Template:TAG","  0.28%    3.959      5 Template:NB","  0.10%    1.436     33 Template:FILE","  0.03%    0.460      7 Template:VASP"]},"cachereport":{"timestamp":"20260530015909","ttl":86400,"transientcontent":false}}});});</script>
+</body>
+<!-- Cached 20260530015909 -->
+</html>

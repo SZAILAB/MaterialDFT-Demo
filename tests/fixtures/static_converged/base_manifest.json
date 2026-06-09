@@ -1,0 +1,31 @@
+{
+  "schema_version": "vasp-contract-v0",
+  "case_id": "fixture_static_converged",
+  "mode": "static",
+  "input": {
+    "structure": {
+      "lattice": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+      "coordinate_mode": "Direct",
+      "atoms": [{"element": "X", "position": [0.0, 0.0, 0.0]}]
+    },
+    "settings": {
+      "xc": "PBE",
+      "encut_ev": 520.0,
+      "kpoints": {"scheme": "Monkhorst-Pack", "grid": [1, 1, 1], "shift": [0.0, 0.0, 0.0]},
+      "ismear": 0,
+      "ediff": 1e-6
+    },
+    "files": {
+      "POSCAR": {"path": "input/POSCAR", "sha256": "1111111111111111111111111111111111111111111111111111111111111111"},
+      "INCAR": {"path": "input/INCAR", "sha256": "2222222222222222222222222222222222222222222222222222222222222222"},
+      "KPOINTS": {"path": "input/KPOINTS", "sha256": "3333333333333333333333333333333333333333333333333333333333333333"}
+    }
+  },
+  "oracle": {
+    "code": "VASP",
+    "version": "6.5.1"
+  },
+  "output": {
+    "status": "ok"
+  }
+}

@@ -1,0 +1,10 @@
+SYSTEM = E06_static_monoclinic_moo2_low_sym_002
+GGA = PE
+ENCUT = 520
+EDIFF = 1e-06
+ISPIN = 1
+ISMEAR = 1
+SIGMA = 0.2
+NSW = 0
+IBRION = -1
+ISIF = 2

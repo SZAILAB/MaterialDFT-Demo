@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.venv/
+.venv_pbe_compare/
+.pytest_cache/
+*.egg-info/
+runs/
+logs/
+src/materialdft_cpp_core/*.so
+.build_src/
+.local/
+.harness_runs/
+
+# Local scratch / assistant artifacts
+$tmp/
+.claude/
+.harness/
+build/
+third_party/libxc/
+third_party/libxc_build/
+
+vasp_*/
+!docs/kb_sources/vasp_wiki/
+!docs/kb_sources/vasp_wiki/**
+potpaw*/

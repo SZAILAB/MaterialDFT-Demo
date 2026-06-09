@@ -1,0 +1,588 @@
+openapi: 3.1.0
+info:
+  title: MaterialDFT Replica API
+  version: replica-api-v1
+  description: >-
+    VASP-compatible replica API for static/relax scored scope. M1 includes
+    manifest-driven execution and contract output generation.
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /health:
+    get:
+      summary: Health status
+      operationId: health
+      responses:
+        '200':
+          description: Service health
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, api_version, behavior_target, contract_version, backend]
+                properties:
+                  status: { type: string, const: ok }
+                  api_version: { type: string }
+                  behavior_target: { type: string }
+                  contract_version: { type: string }
+                  vasp_bin: { type: string }
+                  backend: { type: string, enum: [vasp_wrapper, cpp_core] }
+
+  /v1/inputs/parse:
+    post:
+      summary: Parse input payload into structured sections
+      operationId: parseInputs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Parsed input view
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InputParseResponse'
+
+  /v1/inputs/validate:
+    post:
+      summary: Validate minimal input semantics for run submission
+      operationId: validateInputs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InputValidateResponse'
+
+  /v1/inputs/normalize:
+    post:
+      summary: Normalize request payload defaults
+      operationId: normalizeInputs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Normalized payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InputNormalizeResponse'
+
+  /v1/potentials/resolve:
+    post:
+      summary: Resolve potential tags against configured POTCAR root
+      operationId: resolvePotentials
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Potential resolution result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PotentialResolveResponse'
+
+  /v1/calc/static:
+    post:
+      summary: Static calculation shortcut
+      operationId: calcStatic
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationSpec'
+      responses:
+        '200':
+          description: Completed run result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunResultEnvelope'
+
+  /v1/calc/relax:
+    post:
+      summary: Relax calculation shortcut
+      operationId: calcRelax
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationSpec'
+      responses:
+        '200':
+          description: Completed run result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunResultEnvelope'
+
+  /v1/runs:
+    post:
+      summary: Submit a run
+      operationId: createRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationSpec'
+      responses:
+        '201':
+          description: Run created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunSummary'
+
+  /v1/runs/from-manifest:
+    post:
+      summary: Submit a run from an existing case manifest file
+      operationId: createRunFromManifest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManifestRunRequest'
+      responses:
+        '201':
+          description: Run created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunSummary'
+
+  /v1/runs/{run_id}:
+    get:
+      summary: Get run summary
+      operationId: getRun
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Run summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunSummary'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /v1/runs/{run_id}/cancel:
+    post:
+      summary: Cancel a run
+      operationId: cancelRun
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Updated run summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunSummary'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /v1/runs/{run_id}/start:
+    post:
+      summary: Start a queued run (for manual execution mode)
+      operationId: startRun
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Run summary
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunSummary'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /v1/runs/{run_id}/result:
+    get:
+      summary: Get detailed run result
+      operationId: getRunResult
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Detailed result payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunResultEnvelope'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/NotReady'
+
+  /v1/runs/{run_id}/contract:
+    get:
+      summary: Get contract-compatible view
+      operationId: getRunContract
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Contract payload
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/NotReady'
+
+  /v1/runs/{run_id}/artifacts:
+    get:
+      summary: List run artifacts
+      operationId: listRunArtifacts
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Artifact metadata list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [run_id, artifacts]
+                properties:
+                  run_id: { type: string }
+                  artifacts:
+                    type: array
+                    items:
+                      type: object
+                      required: [path, bytes]
+                      properties:
+                        path: { type: string }
+                        bytes: { type: integer, minimum: 0 }
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /v1/runs/{run_id}/diagnostics/scf:
+    get:
+      summary: SCF diagnostics
+      operationId: diagnosticsScf
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: SCF diagnostics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScfDiagnosticsResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/NotReady'
+
+  /v1/runs/{run_id}/diagnostics/ionic:
+    get:
+      summary: Ionic diagnostics
+      operationId: diagnosticsIonic
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Ionic diagnostics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IonicDiagnosticsResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/NotReady'
+
+  /v1/runs/{run_id}/diagnostics/errors:
+    get:
+      summary: Error diagnostics
+      operationId: diagnosticsErrors
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Error diagnostics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorDiagnosticsResponse'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/NotReady'
+
+components:
+  parameters:
+    RunId:
+      name: run_id
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+
+  responses:
+    NotFound:
+      description: Run not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotReady:
+      description: Run exists but result is not ready
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    SimulationSpec:
+      type: object
+      required: [case_id, mode, input]
+      properties:
+        api_version:
+          type: string
+          default: replica-api-v1
+        behavior_target:
+          type: string
+          default: vasp-6.5.1
+        contract_version:
+          type: string
+          default: vasp-contract-v0
+        case_id:
+          type: string
+          minLength: 1
+        mode:
+          type: string
+          enum: [static, relax]
+        input:
+          type: object
+          additionalProperties: true
+        resources:
+          type: object
+          additionalProperties: true
+        runtime_policy:
+          type: object
+          additionalProperties: true
+
+    ManifestRunRequest:
+      type: object
+      required: [manifest_path]
+      properties:
+        manifest_path:
+          type: string
+          minLength: 1
+        timeout_sec:
+          type: integer
+          minimum: 1
+          maximum: 86400
+        omp_num_threads:
+          type: integer
+          minimum: 1
+          maximum: 256
+        potcar_root:
+          type: string
+        potcar_set:
+          type: string
+
+    RunSummary:
+      type: object
+      required: [run_id, case_id, status, api_version, behavior_target, contract_version, created_utc, updated_utc]
+      properties:
+        run_id: { type: string }
+        case_id: { type: string }
+        status:
+          type: string
+          enum: [queued, running, succeeded, failed, canceled, timeout]
+        api_version: { type: string }
+        behavior_target: { type: string }
+        contract_version: { type: string }
+        created_utc: { type: string, format: date-time }
+        updated_utc: { type: string, format: date-time }
+
+    RunResultEnvelope:
+      type: object
+      required: [run_id, status, diagnostics, run_meta]
+      properties:
+        run_id: { type: string }
+        status:
+          type: string
+          enum: [queued, running, succeeded, failed, canceled, timeout]
+        output:
+          type: object
+          additionalProperties: true
+        diagnostics:
+          type: object
+          additionalProperties: true
+        artifacts:
+          type: object
+          additionalProperties: true
+        run_meta:
+          type: object
+          additionalProperties: true
+        contract:
+          type: object
+          additionalProperties: true
+
+    ErrorResponse:
+      type: object
+      required: [error, detail]
+      properties:
+        error: { type: string }
+        detail: { type: string }
+
+    InputParseResponse:
+      type: object
+      required: [status, parsed, warnings]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        parsed:
+          type: object
+          additionalProperties: true
+        warnings:
+          type: array
+          items: { type: string }
+
+    InputValidateResponse:
+      type: object
+      required: [status, valid, errors, warnings]
+      properties:
+        status:
+          type: string
+          enum: [ok, error]
+        valid: { type: boolean }
+        errors:
+          type: array
+          items: { type: string }
+        warnings:
+          type: array
+          items: { type: string }
+
+    InputNormalizeResponse:
+      type: object
+      required: [status, normalized, changes]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        normalized:
+          type: object
+          additionalProperties: true
+        changes:
+          type: array
+          items: { type: string }
+
+    PotentialResolveResponse:
+      type: object
+      required: [status, resolved, missing_elements]
+      properties:
+        status:
+          type: string
+          enum: [ok, partial, error]
+        potcar_root:
+          oneOf:
+            - type: string
+            - type: 'null'
+        potcar_set:
+          oneOf:
+            - type: string
+            - type: 'null'
+        resolved:
+          type: array
+          items:
+            type: object
+            required: [element, tag, candidate_path, exists]
+            properties:
+              element: { type: string }
+              tag: { type: string }
+              candidate_path:
+                oneOf:
+                  - type: string
+                  - type: 'null'
+              exists: { type: boolean }
+        missing_elements:
+          type: array
+          items: { type: string }
+
+    ScfDiagnosticsResponse:
+      type: object
+      required: [run_id, backend, scf]
+      properties:
+        run_id: { type: string }
+        backend: { type: string }
+        scf:
+          type: object
+          required: [steps, converged, stop_reason]
+          properties:
+            steps:
+              oneOf:
+                - type: integer
+                - type: 'null'
+            converged:
+              oneOf:
+                - type: boolean
+                - type: 'null'
+            stop_reason:
+              oneOf:
+                - type: string
+                - type: 'null'
+          additionalProperties: true
+
+    IonicDiagnosticsResponse:
+      type: object
+      required: [run_id, backend, ionic]
+      properties:
+        run_id: { type: string }
+        backend: { type: string }
+        ionic:
+          type: object
+          additionalProperties: true
+
+    ErrorDiagnosticsResponse:
+      type: object
+      required: [run_id, backend, status, errors]
+      properties:
+        run_id: { type: string }
+        backend: { type: string }
+        status:
+          oneOf:
+            - type: string
+            - type: 'null'
+        errors:
+          type: array
+          items:
+            type: object
+            additionalProperties: true

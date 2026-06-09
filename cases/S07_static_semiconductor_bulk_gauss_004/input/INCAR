@@ -1,0 +1,11 @@
+SYSTEM = S07_static_semiconductor_bulk_gauss_004
+GGA = PE
+ENCUT = 520
+EDIFF = 1e-06
+ISPIN = 1
+ISMEAR = 0
+SIGMA = 0.05
+NSW = 0
+IBRION = -1
+ISIF = 2
+

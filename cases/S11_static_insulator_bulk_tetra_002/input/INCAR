@@ -1,0 +1,10 @@
+SYSTEM = S11_static_insulator_bulk_tetra_002
+GGA = PE
+ENCUT = 520
+EDIFF = 1e-06
+ISPIN = 1
+ISMEAR = -5
+SIGMA = 0.05
+NSW = 0
+IBRION = -1
+ISIF = 2

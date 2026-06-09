@@ -1,0 +1,510 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shuqian-tech.github.io/vasp-eval/schema/contract.schema.json",
+  "title": "VASP Oracle Pipeline Contract Schema v0",
+  "type": "object",
+  "required": ["schema_version", "case_id", "mode", "input", "oracle", "output"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "vasp-contract-v0"
+    },
+    "case_id": { "type": "string", "minLength": 1 },
+    "mode": {
+      "type": "string",
+      "enum": ["static", "relax"]
+    },
+    "description": { "type": "string" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+
+    "input": {
+      "type": "object",
+      "required": ["structure", "settings", "files"],
+      "properties": {
+        "structure": { "$ref": "#/$defs/Structure" },
+        "settings": {
+          "type": "object",
+          "required": ["xc", "encut_ev", "kpoints", "ediff", "ismear"],
+          "properties": {
+            "xc": { "type": "string", "examples": ["PBE", "LDA"] },
+            "ispin": { "type": "integer", "enum": [1, 2], "default": 1 },
+            "magmom": {
+              "type": "array",
+              "items": { "type": "number" }
+            },
+
+            "encut_ev": { "type": "number", "exclusiveMinimum": 0 },
+            "kpoints": { "$ref": "#/$defs/Kpoints" },
+            "prec": {
+              "type": "string",
+              "description": "Optional contracted PREC semantic. MaterialDFT currently guarantees Normal only."
+            },
+            "lreal": {
+              "description": "Optional contracted LREAL semantic. Prefer boolean false for the currently supported cpp_core path.",
+              "oneOf": [
+                { "type": "boolean" },
+                { "type": "string" }
+              ]
+            },
+
+            "ismear": {
+              "type": "integer",
+              "description": "Raw VASP ISMEAR integer. Required to make sigma->0 energy semantics unambiguous."
+            },
+            "smearing": { "$ref": "#/$defs/Smearing" },
+            "ediff": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Raw VASP EDIFF electronic energy convergence threshold. Do not reuse this field for MaterialDFT density-residual stopping."
+            },
+            "rho_tol_inf": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Optional MaterialDFT-specific density residual infinity-norm threshold. This is not VASP EDIFF."
+            },
+
+            "algo": {
+              "type": "string",
+              "description": "Optional. e.g., Normal/Fast/All"
+            },
+            "nelm": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Max electronic steps."
+            },
+            "nelmdl": {
+              "type": "integer",
+              "description": "VASP-like number of initial non-selfconsistent delay steps. If omitted, MaterialDFT follows VASP-style defaults: -12 for ISTART=0, INIWAV=1, and IALGO=48/50; 0 when a WAVECAR is supplied; -5 otherwise. Negative values apply only to the first ionic step; positive values apply after each ionic movement."
+            },
+
+            "nsw": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Ionic steps; should be 0 for static mode."
+            },
+            "ibrion": {
+              "type": "integer",
+              "description": "Ionic update algorithm. Typically -1 for static, 1/2/3 for relax."
+            },
+            "isif": { "type": "integer", "minimum": 0, "maximum": 8 },
+            "ediffg": {
+              "type": "number",
+              "description": "Optional. EDIFFG < 0 means force-based stopping; EDIFFG > 0 means energy-based stopping."
+            },
+            "pstress_kbar": {
+              "type": "number",
+              "description": "Optional PSTRESS in kBar. If non-zero, VASP reports enthalpy-like energies (F + pV)."
+            }
+          },
+          "additionalProperties": true,
+          "description": "Contracted subset of INCAR/KPOINTS semantics. Extra keys may be carried for provenance."
+        },
+
+        "potentials": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/PotentialRef" },
+          "description": "Optional list of potentials by element. Keep metadata only; do not embed POTCAR content."
+        },
+
+        "files": {
+          "type": "object",
+          "required": ["POSCAR", "INCAR", "KPOINTS"],
+          "properties": {
+            "POSCAR": { "$ref": "#/$defs/FileRef" },
+            "INCAR": { "$ref": "#/$defs/FileRef" },
+            "KPOINTS": { "$ref": "#/$defs/FileRef" },
+            "POTCAR_META": { "$ref": "#/$defs/FileRef" }
+          },
+          "additionalProperties": { "$ref": "#/$defs/FileRef" }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "oracle": {
+      "type": "object",
+      "required": ["code", "version"],
+      "properties": {
+        "code": { "type": "string", "const": "VASP" },
+        "version": { "type": "string" },
+        "run_env": {
+          "type": "object",
+          "properties": {
+            "mpi_ranks": { "type": "integer", "minimum": 1 },
+            "omp_threads": { "type": "integer", "minimum": 1 },
+            "machine": { "type": "string" },
+            "ncore": { "type": "integer", "minimum": 1 },
+            "kpar": { "type": "integer", "minimum": 1 },
+            "npar": { "type": "integer", "minimum": 1 },
+            "compiler": { "type": "string" },
+            "blas": { "type": "string" },
+            "fft_backend": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+
+    "output": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["ok", "error"] },
+
+        "converged_electronic": { "type": "boolean" },
+        "electronic_stop_reason": {
+          "type": "string",
+          "enum": [
+            "ediff_reached",
+            "nelm_reached_unconverged",
+            "stopcar",
+            "other"
+          ]
+        },
+
+        "converged_ionic": { "type": "boolean" },
+        "ionic_stop_reason": {
+          "type": "string",
+          "enum": [
+            "force_threshold",
+            "energy_threshold",
+            "nsw_limit",
+            "stopcar",
+            "other"
+          ]
+        },
+
+        "energy_free_ev": {
+          "type": "number",
+          "description": "VASP TOTEN / XML e_fr_energy."
+        },
+        "energy_no_entropy_ev": {
+          "type": "number",
+          "description": "VASP XML e_wo_entrp = TOTEN - TS."
+        },
+        "energy_sigma0_ev": {
+          "type": "number",
+          "description": "VASP XML e_0_energy = TOTEN - TS/(2+NORDER)."
+        },
+        "energy_per_atom_ev": { "type": "number" },
+        "energy_per_atom_kind": {
+          "type": "string",
+          "enum": ["free", "no_entropy", "sigma0"]
+        },
+        "enthalpy_correction_ev": {
+          "type": "number",
+          "description": "Optional pV contribution added to TOTEN when PSTRESS != 0."
+        },
+
+        "forces_ev_per_a": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          },
+          "description": "N x 3 forces aligned with input.structure.atoms order. Prefer vasprun.xml forces (raw physical forces, before selective-dynamics projection)."
+        },
+        "forces_semantics": {
+          "type": "string",
+          "const": "raw_physical_pre_constraint_projection"
+        },
+
+        "stress_kbar": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          }
+        },
+        "stress_voigt_kbar": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": { "type": "number" },
+          "description": "Optional VASP engineering Voigt order [xx, yy, zz, xy, yz, zx], not the Nye convention."
+        },
+        "stress_convention": {
+          "type": "string",
+          "enum": ["vasp_default_positive_compressive"]
+        },
+
+        "scf_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "SCF steps in the final electronic loop. For relax mode, this means last ionic step."
+        },
+        "ionic_steps": { "type": "integer", "minimum": 0 },
+
+        "final_structure": { "$ref": "#/$defs/Structure" },
+
+        "warnings": { "type": "array", "items": { "type": "string" } },
+
+        "error": { "$ref": "#/$defs/ErrorObj" },
+        "raw_vasp_termination_msg": { "type": "string" },
+
+        "files": {
+          "type": "object",
+          "properties": {
+            "vasprun_xml": { "$ref": "#/$defs/FileRef" },
+            "OUTCAR": { "$ref": "#/$defs/FileRef" },
+            "OSZICAR": { "$ref": "#/$defs/FileRef" },
+            "CONTCAR": { "$ref": "#/$defs/FileRef" }
+          },
+          "additionalProperties": { "$ref": "#/$defs/FileRef" }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "ok" } }, "required": ["status"] },
+          "then": {
+            "required": [
+              "converged_electronic",
+              "electronic_stop_reason",
+              "energy_free_ev",
+              "energy_no_entropy_ev",
+              "energy_sigma0_ev",
+              "energy_per_atom_ev",
+              "energy_per_atom_kind",
+              "forces_ev_per_a",
+              "forces_semantics",
+              "scf_steps"
+            ]
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "error" } }, "required": ["status"] },
+          "then": { "required": ["error"] }
+        }
+      ],
+      "dependentRequired": {
+        "stress_kbar": ["stress_convention"]
+      }
+    },
+
+    "tolerances": {
+      "type": "object",
+      "properties": {
+        "energy_per_atom_ev": { "type": "number", "exclusiveMinimum": 0 },
+        "forces_mae_ev_per_a": { "type": "number", "exclusiveMinimum": 0 },
+        "forces_max_ev_per_a": { "type": "number", "exclusiveMinimum": 0 },
+        "stress_mae_kbar": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": { "const": "relax" },
+          "output": {
+            "properties": { "status": { "const": "ok" } },
+            "required": ["status"]
+          }
+        },
+        "required": ["mode", "output"]
+      },
+      "then": {
+        "properties": {
+          "output": {
+            "required": [
+              "converged_ionic",
+              "ionic_steps",
+              "final_structure",
+              "ionic_stop_reason"
+            ]
+          }
+        }
+      }
+    }
+  ],
+
+  "$defs": {
+    "FileRef": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Relative path within case directory."
+        },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "bytes": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+
+    "Structure": {
+      "type": "object",
+      "required": ["lattice", "coordinate_mode", "atoms"],
+      "properties": {
+        "lattice": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": { "type": "number" }
+          },
+          "description": "3x3 lattice vectors in Angstrom."
+        },
+        "coordinate_mode": { "type": "string", "enum": ["Direct", "Cartesian"] },
+        "atoms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["element", "position"],
+            "properties": {
+              "element": { "type": "string", "minLength": 1 },
+              "position": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": { "type": "number" }
+              },
+              "selective_dynamics": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": { "type": "boolean" }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Kpoints": {
+      "type": "object",
+      "required": ["scheme"],
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "enum": ["Monkhorst-Pack", "Gamma", "Explicit", "Auto"]
+        },
+        "grid": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "shift": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "explicit_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["k", "weight"],
+            "properties": {
+              "k": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": { "type": "number" }
+              },
+              "weight": { "type": "number", "exclusiveMinimum": 0 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Smearing": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "Gaussian",
+            "Fermi-Dirac",
+            "Methfessel-Paxton",
+            "Tetrahedron-Bloechl",
+            "Tetrahedron-NoBloechl",
+            "Fixed"
+          ]
+        },
+        "mp_order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Required when type is Methfessel-Paxton."
+        },
+        "sigma_ev": {
+          "type": "number",
+          "minimum": 0,
+          "description": "SIGMA in eV."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "PotentialRef": {
+      "type": "object",
+      "required": ["element", "tag"],
+      "properties": {
+        "element": { "type": "string" },
+        "tag": {
+          "type": "string",
+          "description": "POTCAR title/tag (e.g., full SZNAMP label)."
+        },
+        "zval": { "type": "number" },
+        "enmax_ev": { "type": "number", "exclusiveMinimum": 0 },
+        "pomass": { "type": "number", "exclusiveMinimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      },
+      "additionalProperties": false
+    },
+
+    "ErrorObj": {
+      "type": "object",
+      "required": ["type", "stage"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "INPUT_INVALID",
+            "POTENTIAL_MISSING",
+            "SCF_NOT_CONVERGED",
+            "IONIC_NOT_CONVERGED",
+            "NUMERICAL_INSTABILITY",
+            "DIAGONALIZATION_FAILED",
+            "RUNTIME_ERROR",
+            "TIMEOUT"
+          ]
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["PREPARE", "SCF", "IONIC", "POSTPROCESS"]
+        },
+        "message": { "type": "string" },
+        "exit_code": { "type": "integer" }
+      },
+      "additionalProperties": false
+    }
+  }
+}
