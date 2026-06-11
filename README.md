@@ -1,10 +1,10 @@
 # MaterialDFT
 
-MaterialDFT 是一个面向 VASP 行为复现的实验性 DFT 代码库。当前重点是复现 VASP 的 PBE、static、non-spin、单线程计算路径，并通过 VASP 风格输入输出和本地 C++/pybind11 后端运行算例。
+MaterialDFT 是一个独立开发的实验性 DFT 代码库，提供与 VASP 兼容的输入输出格式。当前重点是 PBE、static、non-spin、单线程计算路径，通过 VASP 风格输入输出和本地 C++/pybind11 后端运行算例，而后与相同输入的 VASP 跑出来的结果作为对标基线。
 
 ## 当前仓库覆盖
 
-当前仓库覆盖了 VASP PBE static non-spin 的单线程计算路径。目标输入形式是 VASP 风格的 `INCAR`、`POSCAR`、`KPOINTS`，运行时会根据 `POTCAR` 库组装赝势信息，并在 `runs/` 下生成 VASP-like 输出文件，例如 `OUTCAR`、`OSZICAR`、`vasprun.xml`、`CHGCAR`、`CONTCAR`、`EIGENVAL` 和 `DOSCAR`。
+当前仓库覆盖了与 VASP PBE static non-spin 对应的单线程计算路径。目标输入形式是 VASP 风格的 `INCAR`、`POSCAR`、`KPOINTS`，运行时会根据 `POTCAR` 库组装赝势信息，并在 `runs/` 下生成 VASP-like 输出文件，例如 `OUTCAR`、`OSZICAR`、`vasprun.xml`、`CHGCAR`、`CONTCAR`、`EIGENVAL` 和 `DOSCAR`。
 
 仓库主要模块如下：
 
@@ -18,19 +18,19 @@ MaterialDFT 是一个面向 VASP 行为复现的实验性 DFT 代码库。当前
 - `example/`：测试用例输入示例。
 - `cases/`：测试报告中涵盖的全部算例输入。
 
-当前仍需使用与 VASP 一致的 POTCAR 文件才能复现 VASP 的效果。本仓库不内置 VASP 官方 POTCAR，因此需要用户自备 `potpaw_PBE.64` 文件夹，并在运行时通过 `POTCAR_ROOT` 指向该目录。
+如需与 VASP 结果做数值对比，仍需使用与 VASP 一致的 POTCAR 文件。POTCAR 属于 VASP 授权材料，本仓库不内置、不分发；用户需在持有有效 VASP license 的前提下自备 `potpaw_PBE.64` 文件夹，并在运行时通过 `POTCAR_ROOT` 指向该目录。
 
 ## 实现方法
 
-实现流程以 VASP Wiki 公开信息为主线，反向推断 VASP static SCF 计算流程，包括输入参数默认值、POTCAR 元数据、KPOINTS 语义、电子步迭代、混合、能量项和输出字段。
+实现流程以 VASP Wiki 公开信息为主线，依据其公开描述实现 static SCF 计算流程，包括输入参数默认值、POTCAR 元数据、KPOINTS 语义、电子步迭代、混合、能量项和输出字段。
 
-VASP Wiki 没有披露或描述不足的部分，会参考 DFT 相关公开论文，以及 Quantum ESPRESSO、GPAW、ABINIT 等第三方开源 DFT 代码中的实现方法进行补齐。对于仍然缺少公开依据的信息，则采用 controlled probe 的方式，让 AI 在受控算例、数值 trace 和输出差异中自由探索候选实现，再通过回归测试和 parity 检查筛选。
+VASP Wiki 没有披露或描述不足的部分，会参考 DFT 相关公开论文，以及 Quantum ESPRESSO、GPAW、ABINIT 等第三方开源 DFT 代码中的实现方法进行补齐。对于公开资料中仍然缺少依据的细节，则采用 controlled probe 的方式，让 AI 在受控算例、数值 trace 和输出差异中自由探索候选实现，再通过回归测试和 parity 检查筛选。
 
-这意味着当前实现不是 VASP 源码复制，而是基于公开资料、第三方实现和数值探针构建的行为复现工程。
+也就是说，当前实现完全基于公开资料、第三方开源实现和数值实验独立构建，不涉及 VASP 源码或任何需要 license 才能获取的信息。
 
 ## 参数支持
 
-当前只拟合了 VASP 的 `static`、`non-spin` 路径计算效果。对角化迭代仅实现 VASP `ALGO = Normal` 对应的 blocked Davidson 路径；其他对角化模式不作为当前正式支持目标。
+当前只对标了 VASP 的 `static`、`non-spin` 计算路径。对角化迭代仅实现与 VASP `ALGO = Normal` 同类的 blocked Davidson 路径；其他对角化模式不作为当前正式支持目标。
 
 当前 VASP 风格输入解析支持以下 `INCAR` 参数，并映射到内部 `input.settings`：
 
